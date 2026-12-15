@@ -8,6 +8,8 @@ export interface Package {
   /** The problem that made us write it. */
   why: string;
   points: string[];
+  /** The shortest useful example, as in the README. */
+  code: string;
   worksWith: string[];
 }
 
@@ -25,6 +27,11 @@ export const packages: Package[] = [
       'Your tools still receive the real values',
       'Keeps an audit log of counts, never of the values',
     ],
+    code: `import redactllm
+redactllm.install()
+
+from openai import OpenAI
+client = OpenAI()  # unchanged`,
     worksWith: ['OpenAI', 'Anthropic', 'Gemini', 'LangChain', 'LiteLLM', 'Google ADK'],
   },
   {
@@ -40,6 +47,13 @@ export const packages: Package[] = [
       'Stops retired models in code review, before release',
       'Only watches: it never changes, delays or blocks a live request',
     ],
+    code: `# pip install "endofmodel[guard]"
+from openai import OpenAI
+import endofmodel
+
+client = OpenAI(
+    http_client=endofmodel.http_client()
+)`,
     worksWith: ['OpenAI', 'Anthropic', 'Azure OpenAI', 'OpenRouter', 'LangChain', 'LiteLLM'],
   },
   {
@@ -55,6 +69,16 @@ export const packages: Package[] = [
       'Holds back a tool it can’t translate, so the others keep working',
       'Tells you when an outside tool server changes its tools',
     ],
+    code: `import toolglot
+
+tools, report = toolglot.fix(
+    tools, model="claude-sonnet-5-5"
+)
+
+# later, when the model calls a tool
+args = report.validate(
+    "book_visit", tool_call.arguments
+)`,
     worksWith: ['OpenAI', 'Anthropic', 'Gemini', 'DeepSeek', 'LangChain', 'MCP'],
   },
 ];

@@ -15,7 +15,14 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     start: 'top 88%',
     once: true,
     onEnter: (els) =>
-      gsap.to(els, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out' }),
+      gsap.to(els, {
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        // Capped, so a jump past many blocks never leaves the visitor waiting on a blank screen.
+        stagger: { amount: Math.min(0.4, els.length * 0.08) },
+        ease: 'power3.out',
+      }),
   });
 
   // Long copy inks in word by word as it is read.

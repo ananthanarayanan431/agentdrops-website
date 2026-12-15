@@ -219,3 +219,10 @@ test.describe('packages', () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('pip install toolglot');
   });
 });
+
+test('jumping far down a page shows its content without a long wait', async ({ page }) => {
+  await page.goto('/packages/');
+  const title = page.getByRole('heading', { name: 'Three so far. More on the way.' });
+  await title.evaluate((el) => el.scrollIntoView({ behavior: 'instant', block: 'center' }));
+  await expect(title).toHaveCSS('opacity', '1', { timeout: 2000 });
+});

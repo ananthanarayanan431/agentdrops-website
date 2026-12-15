@@ -4,6 +4,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import DepthGauge from '@/components/layout/DepthGauge.astro';
 import InstallLine from '@/components/packages/InstallLine.astro';
 import MaskDemo from '@/components/packages/MaskDemo.astro';
+import OnTheWay from '@/components/packages/OnTheWay.astro';
+import RequestPath from '@/components/packages/RequestPath.astro';
 import RuleDemo from '@/components/packages/RuleDemo.astro';
 import SwapDemo from '@/components/packages/SwapDemo.astro';
 import Closing from '@/components/sections/Closing.astro';
@@ -24,8 +26,10 @@ const link =
     steps={[
       ['top', 'Start'],
       ['idea', 'The idea'],
+      ['together', 'One request'],
       ...packages.map((p): [string, string] => [p.name, p.name]),
       ['open-source', 'Open source'],
+      ['next', 'What’s next'],
     ]}
   />
   <PageHero
@@ -56,6 +60,8 @@ const link =
       </ul>
     </div>
   </section>
+
+  <RequestPath />
 
   {packages.map((p, i) => {
     const Demo = demos[i];
@@ -93,11 +99,25 @@ const link =
               <Demo />
             </div>
           </div>
-          <ul class="mt-16 grid gap-x-20 text-lg lg:grid-cols-2" data-reveal>
-            {p.points.map((point) => (
-              <li class="border-t border-current/15 py-4">{point}</li>
-            ))}
-          </ul>
+          <div class="mt-16 grid gap-10 lg:grid-cols-2 lg:gap-20">
+            <div class="min-w-0" data-reveal>
+              <h3 class="font-semibold text-accent">In your code</h3>
+              <pre
+                tabindex="0"
+                aria-label={`${p.name} example`}
+                role="region"
+                class="mt-4 overflow-x-auto rounded-3xl bg-night p-6 font-mono text-sm leading-relaxed text-white sm:p-7"
+              ><code set:text={p.code} /></pre>
+            </div>
+            <div data-reveal>
+              <h3 class="font-semibold text-accent">What you get</h3>
+              <ul class="mt-4 text-lg">
+                {p.points.map((point) => (
+                  <li class="border-t border-current/15 py-4">{point}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
           <p class="mt-8 text-ink-2" data-reveal>
             <span class="font-semibold text-accent">Works with</span> {p.worksWith.join(', ')} and
             more.
@@ -152,5 +172,6 @@ const link =
     </div>
   </section>
 
+  <OnTheWay />
   <Closing />
 </BaseLayout>
