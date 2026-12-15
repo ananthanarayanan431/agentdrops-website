@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { services } from '@/data/company';
 import { audiencesServed, fears, jobs } from '@/data/problems';
-import { briefEmail, tally, writeBrief } from '@/lib/brief';
+import { briefEmail, writeBrief } from '@/lib/brief';
 
 describe('writeBrief', () => {
   it('turns the sentence into a question, using the parts that were chosen', () => {
@@ -31,15 +31,5 @@ describe('briefEmail', () => {
     const body = url.searchParams.get('body')!;
     for (const part of [brief.question, brief.job.testSet, brief.job.success, brief.fear.stop])
       expect(body).toContain(part);
-  });
-});
-
-describe('tally', () => {
-  it('counts the hours handed over and the mistakes left to catch', () => {
-    expect(tally({ tasks: 2000, right: 95, minutes: 6 })).toEqual({ hours: 190, mistakes: 100 });
-  });
-
-  it('does not lose mistakes to floating point', () => {
-    expect(tally({ tasks: 100, right: 93, minutes: 1 }).mistakes).toBe(7);
   });
 });

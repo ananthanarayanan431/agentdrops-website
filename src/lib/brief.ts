@@ -41,19 +41,3 @@ export function briefEmail(brief: Brief, address: string) {
   // encodeURIComponent, because mail apps show the "+" that URLSearchParams uses for spaces.
   return `mailto:${address}?subject=${encodeURIComponent('A problem to test')}&body=${encodeURIComponent(body)}`;
 }
-
-/** What a month looks like at a given accuracy. `right` is out of 100. */
-export function tally({
-  tasks,
-  right,
-  minutes,
-}: {
-  tasks: number;
-  right: number;
-  minutes: number;
-}) {
-  return {
-    hours: Math.round((tasks * right * minutes) / 6000),
-    mistakes: Math.round((tasks * (100 - right)) / 100),
-  };
-}

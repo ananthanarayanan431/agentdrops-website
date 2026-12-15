@@ -2,10 +2,10 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BreakIt from '@/components/home/BreakIt.astro';
 import BuildIt from '@/components/home/BuildIt.astro';
-import CostOfMistakes from '@/components/home/CostOfMistakes.astro';
 import DepthGauge from '@/components/layout/DepthGauge.astro';
 import KeepIt from '@/components/home/KeepIt.astro';
 import ProblemPicker from '@/components/home/ProblemPicker.astro';
+import RightFit from '@/components/home/RightFit.astro';
 import ShortLeash from '@/components/home/ShortLeash.astro';
 import { site } from '@/config/site';
 import { writeBrief } from '@/lib/brief';
@@ -27,7 +27,7 @@ const brief = writeBrief({ job: 'phone', who: 'customers', fear: 'invent' });
   />
   <ProblemPicker brief={brief} />
   <BreakIt brief={brief} />
-  <CostOfMistakes brief={brief} />
+  <RightFit brief={brief} />
   <BuildIt brief={brief} />
   <ShortLeash />
   <KeepIt brief={brief} />

@@ -331,12 +331,8 @@ export const sources = [
     href: 'https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027',
   },
   {
-    label: 'Google Research, January 2026: when and why agent systems work',
-    href: 'https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/',
-  },
-  {
-    label: 'RAND, August 2024: the root causes of failure for AI projects',
-    href: 'https://www.rand.org/pubs/research_reports/RRA2680-1.html',
+    label: 'McKinsey, September 2025: six lessons from a year of agentic AI',
+    href: 'https://www.mckinsey.com/capabilities/quantumblack/our-insights/one-year-of-agentic-ai-six-lessons-from-the-people-doing-the-work',
   },
   {
     label: 'Human conversational turn-taking, Journal of Cognition, 2023',

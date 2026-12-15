@@ -110,13 +110,6 @@ test('dropping twice in a row still ends on the latest problem', async ({ page }
   await expect(brief).toHaveCSS('opacity', '1');
 });
 
-test('the mistakes calculator follows its sliders', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('slider', { name: /out of 100/ }).fill('90');
-  await expect(page.locator('[data-tally-mistakes]')).toHaveText('200');
-  await expect(page.locator('[data-tally-hours]')).toHaveText('180');
-});
-
 test('the homepage reads without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
@@ -227,9 +220,10 @@ test('jumping far down a page shows its content without a long wait', async ({ p
   await expect(title).toHaveCSS('opacity', '1', { timeout: 2000 });
 });
 
-test('the problem and goal follow the visitor’s choice', async ({ page }) => {
+test('the job and its three candidates follow the visitor’s choice', async ({ page }) => {
   await page.goto('/?job=invoices');
-  await expect(page.getByText('Someone retypes every invoice')).toBeAttached();
-  await expect(page.getByText('Pay the right amount on time')).toBeAttached();
-  await expect(page.getByText('Calls go unanswered')).not.toBeAttached();
+  const section = page.locator('#evidence');
+  await expect(section).toContainText('Pay the right amount on time');
+  await expect(section).toContainText('Reads any layout');
+  await expect(section).not.toContainText('Press 1');
 });

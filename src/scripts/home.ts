@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { site } from '@/config/site';
 import { jobs } from '@/data/problems';
-import { briefEmail, briefLines, tally, writeBrief, type Brief } from '@/lib/brief';
+import { briefEmail, briefLines, writeBrief, type Brief } from '@/lib/brief';
 import { startWater, type Water } from './water';
 
 const one = <T extends Element = HTMLElement>(selector: string) =>
@@ -16,7 +16,6 @@ function fill(brief: Brief) {
   const text: Record<string, string> = {
     question: brief.question,
     job: job.label,
-    problem: job.problem,
     goal: job.goal,
     incident: job.incident.text,
     'incident-when': job.incident.when,
@@ -24,6 +23,7 @@ function fill(brief: Brief) {
   };
   for (const line of briefLines(brief)) text[line.id] = line.text;
   job.cases.forEach((c, i) => (text[`case-${i}`] = c));
+  job.trial.forEach((t, i) => (text[`trial-${i}`] = t));
   for (const el of document.querySelectorAll<HTMLElement>('[data-fill]'))
     el.textContent = text[el.dataset.fill!];
 
@@ -101,25 +101,7 @@ function startPicker(water: Water) {
   });
 }
 
-function startTally() {
-  const form = one<HTMLFormElement>('[data-tally]');
-  const show = (selector: string, n: number) =>
-    (one(selector).textContent = n.toLocaleString('en'));
-  const update = () => {
-    const value = (name: string) => Number(new FormData(form).get(name));
-    const dials = { tasks: value('tasks'), right: value('right'), minutes: value('minutes') };
-    for (const [name, n] of Object.entries(dials)) show(`[data-dial="${name}"]`, n);
-    const { hours, mistakes } = tally(dials);
-    show('[data-tally-mistakes]', mistakes);
-    show('[data-tally-hours]', hours);
-  };
-  form.addEventListener('input', update);
-  // Browsers restore slider positions on reload.
-  update();
-}
-
 export function startHome() {
   gsap.registerPlugin(ScrollTrigger);
   startPicker(startWater(one<HTMLCanvasElement>('[data-water]')));
-  startTally();
 }
