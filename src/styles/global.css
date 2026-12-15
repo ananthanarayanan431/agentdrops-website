@@ -164,6 +164,15 @@
     stroke-dasharray: 4 3;
   }
 
+  /* A masked value in the redactllm demo. */
+  .mask {
+    border-radius: 0.4em;
+    background: #ffffff;
+    padding: 0.05em 0.35em;
+    color: var(--brand);
+    font-weight: 600;
+  }
+
   /* A gap in the homepage sentence: a native select that reads as part of it. */
   .blank {
     field-sizing: content;

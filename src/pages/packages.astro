@@ -1,0 +1,156 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DepthGauge from '@/components/layout/DepthGauge.astro';
+import InstallLine from '@/components/packages/InstallLine.astro';
+import MaskDemo from '@/components/packages/MaskDemo.astro';
+import RuleDemo from '@/components/packages/RuleDemo.astro';
+import SwapDemo from '@/components/packages/SwapDemo.astro';
+import Closing from '@/components/sections/Closing.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import { ORG_URL, packages, pypiUrl, repoUrl } from '@/data/packages';
+
+const demos = [MaskDemo, SwapDemo, RuleDemo];
+const depths = ['depth-1-2', 'depth-2', 'theme-dark bg-brand text-ink'];
+const link =
+  'inline-flex items-center gap-1 underline decoration-accent/50 underline-offset-4 hover:decoration-accent';
+---
+
+<BaseLayout
+  title="Packages"
+  description="Three open-source Python packages from AgentDrops that help any AI agent work properly, protect private data and stay within its limits."
+>
+  <DepthGauge
+    steps={[
+      ['top', 'Start'],
+      ['idea', 'The idea'],
+      ...packages.map((p): [string, string] => [p.name, p.name]),
+      ['open-source', 'Open source'],
+    ]}
+  />
+  <PageHero
+    title="Not yet another framework."
+    lede="Keep the agent framework you already use. Our open-source Python packages work alongside it, so your agent does its job properly, safely and within the limits you set."
+  />
+
+  <section id="idea" class="depth-1 py-28 sm:py-40" aria-labelledby="idea-title">
+    <div class="wrap">
+      <h2 id="idea-title" class="home-title max-w-4xl" data-reveal>
+        A framework builds the agent. These keep it in line.
+      </h2>
+      <p class="mt-6 max-w-2xl text-lg text-ink-2 sm:text-xl" data-reveal>
+        However you build an agent, the same three things decide whether you can trust it. We made
+        one small package for each.
+      </p>
+      <ul class="mt-16 grid gap-10 md:grid-cols-3">
+        {packages.map((p) => (
+          <li data-reveal>
+            <a href={`#${p.name}`} class="group block border-t-2 border-accent pt-6">
+              <span class="block text-3xl font-semibold tracking-[-0.03em] transition-transform duration-300 group-hover:translate-x-2">
+                {p.guards}
+              </span>
+              <span class="mt-2 block text-lg text-accent">{p.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {packages.map((p, i) => {
+    const Demo = demos[i];
+    return (
+      <section
+        id={p.name}
+        class:list={['scroll-mt-16 py-24 sm:py-36', depths[i]]}
+        aria-labelledby={`${p.name}-title`}
+      >
+        <div class="wrap">
+          <h2 id={`${p.name}-title`} class="text-xl font-semibold tracking-tight text-accent">
+            {p.name}
+          </h2>
+          <p class="home-title mt-4 max-w-4xl" data-reveal>
+            {p.headline}
+          </p>
+          <div class="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-20">
+            <div data-reveal>
+              <p class="text-lg sm:text-xl">{p.summary}</p>
+              <h3 class="mt-8 font-semibold text-accent">Why we made it</h3>
+              <p class="mt-2 text-lg text-ink-2">{p.why}</p>
+              <div class="mt-9">
+                <InstallLine name={p.name} />
+              </div>
+              <p class="mt-6 flex flex-wrap gap-x-7 gap-y-3">
+                <a href={repoUrl(p.name)} rel="noopener" class={link}>
+                  {p.name} on GitHub <ArrowUpRight class="size-4" aria-hidden="true" />
+                </a>
+                <a href={pypiUrl(p.name)} rel="noopener" class={link}>
+                  {p.name} on PyPI <ArrowUpRight class="size-4" aria-hidden="true" />
+                </a>
+              </p>
+            </div>
+            <div data-reveal>
+              <Demo />
+            </div>
+          </div>
+          <ul class="mt-16 grid gap-x-20 text-lg lg:grid-cols-2" data-reveal>
+            {p.points.map((point) => (
+              <li class="border-t border-current/15 py-4">{point}</li>
+            ))}
+          </ul>
+          <p class="mt-8 text-ink-2" data-reveal>
+            <span class="font-semibold text-accent">Works with</span> {p.worksWith.join(', ')} and
+            more.
+          </p>
+        </div>
+      </section>
+    );
+  })}
+
+  <section
+    id="open-source"
+    class="theme-dark bg-brand-2 py-28 text-ink sm:py-40"
+    aria-labelledby="open-source-title"
+  >
+    <div class="wrap">
+      <h2 id="open-source-title" class="home-title max-w-4xl" data-reveal>
+        We learned from open source. This is us giving back.
+      </h2>
+      <div class="mt-8 max-w-2xl space-y-5 text-lg text-ink-2 sm:text-xl" data-reveal>
+        <p>
+          The tools we build with, and much of what we know, came from people who shared their work
+          freely. We believe in adding to that, not only taking from it.
+        </p>
+        <p>
+          So when we solve a problem that other teams will hit too, we publish the fix. You can use
+          it, change it and build on it, whether or not you ever work with us.
+        </p>
+      </div>
+      <dl class="mt-16 grid gap-10 md:grid-cols-3">
+        {[
+          ['Free to use', 'Apache 2.0 license, for commercial work too.'],
+          ['Nothing extra to install', 'The core of each package has no dependencies.'],
+          [
+            'Early, and open to you',
+            'These are early releases. Bug reports and pull requests are welcome.',
+          ],
+        ].map(([name, text]) => (
+          <div data-reveal>
+            <dt class="text-2xl font-semibold tracking-tight text-accent">{name}</dt>
+            <dd class="mt-2 text-lg text-ink-2">{text}</dd>
+          </div>
+        ))}
+      </dl>
+      <a
+        href={ORG_URL}
+        rel="noopener"
+        class="mt-14 inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-lg font-medium text-brand transition-transform duration-200 hover:scale-[1.03] active:scale-95"
+      >
+        See our work on GitHub
+        <ArrowUpRight class="size-5" aria-hidden="true" />
+      </a>
+    </div>
+  </section>
+
+  <Closing />
+</BaseLayout>

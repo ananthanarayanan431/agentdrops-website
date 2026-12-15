@@ -1,0 +1,42 @@
+---
+/** A pip command with a copy button. */
+import { Check, Copy } from '@lucide/astro';
+
+interface Props {
+  name: string;
+}
+const command = `pip install ${Astro.props.name}`;
+---
+
+<div class="inline-flex max-w-full items-center gap-3 rounded-full bg-ink py-2 pr-2 pl-6 text-bg">
+  <code class="font-mono text-sm sm:text-base">{command}</code>
+  <button
+    type="button"
+    data-copy={command}
+    aria-label={`Copy: ${command}`}
+    class="group flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-bg/15"
+  >
+    <Copy class="size-4 group-data-[copied]:hidden" aria-hidden="true" />
+    <Check class="hidden size-4 group-data-[copied]:block" aria-hidden="true" />
+  </button>
+  <span class="sr-only" role="status"></span>
+</div>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]'))
+    button.addEventListener('click', async () => {
+      const status = button.nextElementSibling!;
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+      } catch {
+        status.textContent = 'Couldn’t copy. Select the command instead.';
+        return;
+      }
+      button.setAttribute('data-copied', '');
+      status.textContent = 'Copied';
+      setTimeout(() => {
+        button.removeAttribute('data-copied');
+        status.textContent = '';
+      }, 2000);
+    });
+</script>

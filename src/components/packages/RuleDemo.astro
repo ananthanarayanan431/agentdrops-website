@@ -1,0 +1,27 @@
+---
+/** The worked example from toolglot's README, in plain words. */
+const steps = [
+  ['Your rule', 'Precision must be between 0 and 10.'],
+  ['Claude in strict mode', 'Doesn’t accept number limits, so it rejects the whole request.'],
+  ['With toolglot', 'The request goes through. If the model sends back 12, it’s caught.'],
+];
+---
+
+<div>
+  <ol>
+    {steps.map(([name, text], i) => (
+      <li class="relative border-l border-accent/40 pb-9 pl-8 last:border-transparent last:pb-0">
+        <span
+          class:list={[
+            'absolute top-1.5 -left-2 size-4 rounded-full border-2 border-accent',
+            i === steps.length - 1 ? 'bg-accent' : 'bg-brand',
+          ]}
+          aria-hidden="true"
+        />
+        <p class="font-semibold text-accent">{name}</p>
+        <p class="mt-1 text-xl leading-snug font-medium tracking-tight sm:text-2xl">{text}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="mt-8 text-sm text-ink-2">Based on an example from the package’s documentation.</p>
+</div>

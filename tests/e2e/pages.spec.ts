@@ -5,6 +5,7 @@ const pages = [
   { path: '/', h1: 'Drop us a problem.' },
   { path: '/services/', h1: 'Start with what hurts.' },
   { path: '/lab/', h1: 'Find out before you pay.' },
+  { path: '/packages/', h1: 'Not yet another framework.' },
   { path: '/company/', h1: 'Researchers who ship.' },
   { path: '/contact/', h1: 'Tell us what you want to build.' },
 ];
@@ -197,4 +198,24 @@ test('the homepage gauge is labelled before any scrolling', async ({ page }) => 
   await page.goto('/');
   const gauge = page.getByRole('navigation', { name: 'On this page' });
   await expect(gauge.locator('[aria-current]')).toHaveText('Question');
+});
+
+test.describe('packages', () => {
+  test('the demo masks private details as the visitor types', async ({ page }) => {
+    await page.goto('/packages/');
+    const seen = page.getByRole('group', { name: 'What the model sees' });
+    await expect(seen).toContainText('<EMAIL_1> or call <PHONE_1>');
+    await page
+      .getByLabel('Type what a customer might send')
+      .fill('<b>hi</b> my card is 4111 1111 1111 1111');
+    await expect(seen).toHaveText('<b>hi</b> my card is <CREDIT_CARD_1>');
+  });
+
+  test('an install command can be copied', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/packages/');
+    await page.getByRole('button', { name: 'Copy: pip install toolglot' }).click();
+    await expect(page.getByText('Copied', { exact: true })).toBeAttached();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('pip install toolglot');
+  });
 });
