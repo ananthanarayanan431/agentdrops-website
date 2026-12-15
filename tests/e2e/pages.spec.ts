@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const pages = [
   { path: '/', h1: 'Drop us a problem.' },
@@ -151,23 +151,34 @@ test('an unknown problem in the address is ignored', async ({ page }) => {
   await expect(page.getByRole('combobox', { name: 'The job' })).toHaveValue('phone');
 });
 
-test('the lab exercise misses the line, replies to either choice and can restart', async ({
-  page,
-}) => {
-  await page.goto('/lab/');
-  const run = page.getByRole('button', { name: 'Lock it in and run the test' });
-  for (const [choice, reply] of [
-    ['That’s close enough', 'so it can’t move'],
-    ['Keep my line', 'you’d fit in here'],
-  ]) {
-    await page.getByRole('slider').fill('80');
-    await run.click();
-    await expect(page.getByText('It got 77. You said 80.')).toBeVisible();
-    await page.getByRole('button', { name: choice }).click();
-    await expect(page.getByText(reply)).toBeVisible();
+test.describe('lab exercise', () => {
+  const play = async (page: Page, calls: string[]) => {
+    for (const call of calls) {
+      await page.getByRole('button', { name: call }).click();
+      await page.getByRole('button', { name: /Next reply|See how you did/ }).click();
+    }
+  };
+
+  test('shows the rule only after a call, then scores the visitor', async ({ page }) => {
+    await page.goto('/lab/');
+    const rule = page.getByText('the customer pays for collection');
+    await expect(rule).toBeHidden();
+    await page.getByRole('button', { name: 'Send it' }).click();
+    await expect(page.getByText('the customer has it now')).toBeVisible();
+    await expect(rule).toBeVisible();
+    await page.getByRole('button', { name: 'Next reply' }).click();
+    await play(page, ['Send it', 'Stop it', 'Stop it', 'Send it']);
+    await expect(page.getByText('You sent 1 wrong reply and stopped 1 good reply.')).toBeVisible();
+  });
+
+  test('can be replayed from a clean score', async ({ page }) => {
+    await page.goto('/lab/');
+    await play(page, ['Send it', 'Send it', 'Send it', 'Send it', 'Send it']);
+    await expect(page.getByText('You sent 2 wrong replies.')).toBeVisible();
     await page.getByRole('button', { name: 'Try it again' }).click();
-    await expect(run).toBeVisible();
-  }
+    await play(page, ['Stop it', 'Send it', 'Send it', 'Stop it', 'Send it']);
+    await expect(page.getByText('You caught both mistakes.')).toBeVisible();
+  });
 });
 
 test('the depth gauge follows a jump down the page and back', async ({ page }) => {
@@ -181,17 +192,9 @@ test('the depth gauge follows a jump down the page and back', async ({ page }) =
   await expect(here).toHaveText('Start');
 });
 
-test('the headline figures sit on the first screen and link to their sources', async ({ page }) => {
+test('the homepage gauge is labelled before any scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const figures = page.getByRole('list', { name: 'Why we test first' });
-  await expect(figures).toBeInViewport({ ratio: 1 });
-  await expect(figures.getByRole('link', { name: 'Deloitte, 2026' })).toHaveAttribute(
-    'href',
-    /deloitte\.com/,
-  );
-  await expect(figures.getByRole('link', { name: 'Gartner, 2025' })).toHaveAttribute(
-    'href',
-    /gartner\.com/,
-  );
+  const gauge = page.getByRole('navigation', { name: 'On this page' });
+  await expect(gauge.locator('[aria-current]')).toHaveText('Question');
 });

@@ -137,6 +137,33 @@
     letter-spacing: -0.06em;
   }
 
+  /* Lab exercise: replies share one spot, so the page never jumps between them. */
+  .spot[data-live] .spot-deck {
+    display: grid;
+  }
+  .spot[data-live] .spot-deck > li {
+    grid-area: 1 / 1;
+    margin: 0;
+  }
+  .spot[data-live] .spot-deck > li:not([data-current]),
+  .spot[data-live]:not([data-judged]) [data-spot-rule] {
+    visibility: hidden;
+  }
+  .spot-drop {
+    fill: transparent;
+    stroke: var(--accent);
+    stroke-width: 2;
+    overflow: visible;
+    transition: fill 0.4s;
+  }
+  .spot-drop[data-call='good'] {
+    fill: var(--accent);
+  }
+  .spot-drop[data-call='bad'] {
+    fill: #ffffff;
+    stroke-dasharray: 4 3;
+  }
+
   /* A gap in the homepage sentence: a native select that reads as part of it. */
   .blank {
     field-sizing: content;

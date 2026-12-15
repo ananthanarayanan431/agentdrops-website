@@ -336,22 +336,6 @@ export const sources = [
   },
 ];
 
-/** The figures shown large at the top of the homepage. */
-export const headlineFigures = [
-  {
-    figure: '25%',
-    text: 'of companies have moved 40% or more of their AI experiments into production.',
-    source: 'Deloitte, 2026',
-    href: sources[0].href,
-  },
-  {
-    figure: '40%+',
-    text: 'of agentic AI projects will be canceled by the end of 2027, Gartner predicts.',
-    source: 'Gartner, 2025',
-    href: sources[1].href,
-  },
-];
-
 /** The person behind AgentDrops, shown on the contact page. */
 export const founder = {
   name: 'Anantha Narayanan',

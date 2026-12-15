@@ -24,6 +24,7 @@ export function startGauge(gauge: HTMLElement) {
     });
   };
 
+  reach(0);
   // Only the top of each section counts, so a fast jump still passes every one in order.
   sections.forEach((trigger, i) =>
     ScrollTrigger.create({
