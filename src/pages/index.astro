@@ -7,7 +7,6 @@ import DepthGauge from '@/components/layout/DepthGauge.astro';
 import KeepIt from '@/components/home/KeepIt.astro';
 import ProblemPicker from '@/components/home/ProblemPicker.astro';
 import ShortLeash from '@/components/home/ShortLeash.astro';
-import WhyUs from '@/components/home/WhyUs.astro';
 import { site } from '@/config/site';
 import { writeBrief } from '@/lib/brief';
 
@@ -27,7 +26,6 @@ const brief = writeBrief({ job: 'phone', who: 'customers', fear: 'invent' });
     ]}
   />
   <ProblemPicker brief={brief} />
-  <WhyUs />
   <BreakIt brief={brief} />
   <CostOfMistakes />
   <BuildIt brief={brief} />
