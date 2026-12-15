@@ -226,3 +226,10 @@ test('jumping far down a page shows its content without a long wait', async ({ p
   await title.evaluate((el) => el.scrollIntoView({ behavior: 'instant', block: 'center' }));
   await expect(title).toHaveCSS('opacity', '1', { timeout: 2000 });
 });
+
+test('the problem and goal follow the visitor’s choice', async ({ page }) => {
+  await page.goto('/?job=invoices');
+  await expect(page.getByText('Someone retypes every invoice')).toBeAttached();
+  await expect(page.getByText('Pay the right amount on time')).toBeAttached();
+  await expect(page.getByText('Calls go unanswered')).not.toBeAttached();
+});

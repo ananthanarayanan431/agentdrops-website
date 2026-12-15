@@ -16,6 +16,9 @@ export interface Job {
   label: string;
   /** The service it usually leads to: a slug from `services`. */
   service: string;
+  /** An example problem statement and business goal, until we write the client's own. */
+  problem: string;
+  goal: string;
   testSet: string;
   success: string;
   /** Completes "What does it do when ...?". */
@@ -29,6 +32,8 @@ export const jobs: Job[] = [
     id: 'phone',
     label: 'answer our phone',
     service: 'voice-agents',
+    problem: 'Calls go unanswered when everyone is busy, and after you close.',
+    goal: 'Help every caller, without hiring for your busiest hour.',
     testSet: '100 recorded calls, including bad lines and people who interrupt',
     success: '90 of 100 callers get what they rang for, with no awkward silence',
     cases: [
@@ -48,6 +53,8 @@ export const jobs: Job[] = [
     id: 'questions',
     label: 'answer questions',
     service: 'automation',
+    problem: 'The same questions take up hours, and the answer depends on who you ask.',
+    goal: 'Give one right answer, every time, within minutes.',
     testSet: '100 real questions, each with an answer your own expert has signed off',
     success: '95 of 100 answers are right and show the document they came from',
     cases: [
@@ -67,6 +74,8 @@ export const jobs: Job[] = [
     id: 'invoices',
     label: 'process invoices',
     service: 'automation',
+    problem: 'Someone retypes every invoice, and mistakes surface after you’ve paid.',
+    goal: 'Pay the right amount on time, and only check the odd ones.',
     testSet: '100 past invoices, including scans, duplicates and the ones that caused arguments',
     success: '97 of 100 matched to the right order and amount, with the rest set aside',
     cases: [
@@ -86,6 +95,8 @@ export const jobs: Job[] = [
     id: 'requests',
     label: 'sort incoming requests',
     service: 'agentic-products',
+    problem: 'Requests wait in a shared inbox until someone works out whose they are.',
+    goal: 'Get each one to the right person in minutes, urgent ones first.',
     testSet: '100 past requests, with where each one should have gone',
     success: '95 of 100 reach the right person first time, and nothing urgent waits',
     cases: [
@@ -105,6 +116,8 @@ export const jobs: Job[] = [
     id: 'records',
     label: 'keep our systems up to date',
     service: 'agentic-products',
+    problem: 'Records fall behind, because updating them is nobody’s main job.',
+    goal: 'Keep records people can trust, without adding admin work.',
     testSet: '100 past updates, replayed on a copy of your system',
     success: '99 of 100 updates are correct, and every one can be undone',
     cases: [
@@ -154,6 +167,28 @@ export const fears = [
     label: 'leaving people stuck',
     stop: 'Someone asks for a person and can’t reach one',
     person: 'Two failed attempts, and a person takes over with the full history',
+  },
+];
+
+/** The kinds of solution we compare, from the least intelligence to the most. */
+export const approaches = [
+  {
+    name: 'Plain software',
+    body: 'It follows fixed steps, with no AI at all.',
+    fits: 'You can write the rules down, and they rarely change.',
+    fails: 'People explain the same thing in a hundred different ways.',
+  },
+  {
+    name: 'AI for one step',
+    body: 'AI reads, sorts or drafts. Ordinary software does the rest.',
+    fits: 'One part needs judgment, and everything around it is routine.',
+    fails: 'The next step depends on what the last one turned up.',
+  },
+  {
+    name: 'An agent',
+    body: 'It works out the steps itself, using the tools you allow.',
+    fits: 'Every case takes a different path to the same goal.',
+    fails: 'A fixed route would do the same job for less.',
   },
 ];
 

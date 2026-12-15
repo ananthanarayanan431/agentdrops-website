@@ -16,6 +16,8 @@ function fill(brief: Brief) {
   const text: Record<string, string> = {
     question: brief.question,
     job: job.label,
+    problem: job.problem,
+    goal: job.goal,
     incident: job.incident.text,
     'incident-when': job.incident.when,
     'incident-source': job.incident.source,

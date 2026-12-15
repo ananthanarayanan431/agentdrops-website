@@ -1,5 +1,10 @@
 ---
-import { tally } from '@/lib/brief';
+import RightFit from '@/components/home/RightFit.astro';
+import { tally, type Brief } from '@/lib/brief';
+
+interface Props {
+  brief: Brief;
+}
 
 const start = { tasks: 2000, right: 95, minutes: 6 };
 const { hours, mistakes } = tally(start);
@@ -64,5 +69,7 @@ const dials = [
       The experiment tells you which ones go wrong, so a person checks those and not everything. If
       the trade isn’t worth it, we say so, and you’ve paid for a test instead of a build.
     </p>
+
+    <RightFit brief={Astro.props.brief} />
   </div>
 </section>
