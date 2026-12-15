@@ -1,0 +1,39 @@
+---
+import { levels } from '@/data/problems';
+---
+
+<section
+  id="drop"
+
+  class="theme-dark bg-brand-2 py-28 text-ink sm:py-40"
+  aria-labelledby="drop-title"
+>
+  <div class="wrap">
+    <div class="grid gap-6 lg:grid-cols-2 lg:items-end" data-reveal>
+      <h2 id="drop-title" class="home-title">
+        It starts on a short leash.
+      </h2>
+      <p class="max-w-lg text-lg text-ink-2">
+        We don’t switch it on and hope. Each step down needs evidence from the one before, and you
+        can pull it back up at any time.
+      </p>
+    </div>
+    <ol class="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-start">
+      {levels.map((l, i) => (
+        <li data-reveal class="level" style={`--level:${i}`}>
+          <div
+            class="rounded-3xl p-6 pt-24"
+            style={`background:color-mix(in srgb, #7c9cff ${10 + i * 14}%, #071b47)`}
+          >
+            <h3 class="text-2xl leading-tight font-semibold tracking-tight">{l.name}</h3>
+            <p class="mt-2">{l.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-14 max-w-3xl text-lg text-ink-2" data-reveal>
+      At every level: access only to the systems it needs, a record of everything it does, and an
+      off switch your team controls.
+    </p>
+  </div>
+</section>

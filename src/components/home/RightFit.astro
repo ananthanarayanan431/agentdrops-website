@@ -1,0 +1,87 @@
+---
+/** Choosing an approach, told as hiring: one job, three candidates, the same trial. */
+import { candidates, jobs } from '@/data/problems';
+import type { Brief } from '@/lib/brief';
+
+interface Props {
+  brief: Brief;
+}
+const { job } = Astro.props.brief;
+/** How full each drop is: more intelligence, more water. */
+const levels = [32, 18, 0];
+const DROP = 'M12 1.5c5 8 10 13.5 10 19.5a10 10 0 0 1-20 0C2 15 7 9.5 12 1.5Z';
+---
+
+<section id="evidence" class="depth-2 py-28 sm:py-40" aria-labelledby="evidence-title">
+  <div class="wrap">
+    <h2 id="evidence-title" class="home-title max-w-4xl" data-reveal>
+      Choose AI the way you hire.
+    </h2>
+    <p class="mt-6 max-w-2xl text-lg text-ink-2 sm:text-xl" data-reveal>
+      Three candidates. The same trial, on your real work. You keep the one that fits.
+    </p>
+
+    <div class="mt-16 border-y border-accent/25 py-8" data-reveal>
+      <h3 class="text-xl font-semibold">The job can be anything.</h3>
+      <p class="mt-1 text-lg text-ink-2">Talking, typing, reading or updating. Here are five.</p>
+      <fieldset class="mt-5 flex flex-wrap gap-2" data-trial-jobs hidden>
+        <legend class="sr-only">See the candidates do another job</legend>
+        {jobs.map((j) => (
+          <label class="cursor-pointer rounded-full border border-accent/40 px-5 py-2.5 font-medium text-accent transition-colors hover:border-accent has-checked:border-brand has-checked:bg-brand has-checked:text-brand-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
+            <input
+              type="radio"
+              name="trial-job"
+              value={j.id}
+              checked={j.id === job.id}
+              class="sr-only"
+            />
+            {j.short}
+          </label>
+        ))}
+      </fieldset>
+      <p
+        class="mt-7 text-2xl leading-snug font-medium tracking-tight text-balance sm:text-3xl"
+        data-fill="goal"
+        aria-live="polite"
+      >
+        {job.goal}
+      </p>
+    </div>
+
+    <ul class="mt-14 grid gap-14 md:grid-cols-3 md:gap-10">
+      {candidates.map((c, i) => (
+        <li data-reveal>
+          <svg viewBox="0 0 24 32" class="w-12 text-accent" aria-hidden="true">
+            <clipPath id={`level-${i}`}>
+              <rect x="0" y={levels[i]} width="24" height="32" />
+            </clipPath>
+            <path d={DROP} fill="currentColor" clip-path={`url(#level-${i})`} />
+            <path d={DROP} fill="none" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <h3 class="mt-6 text-3xl font-semibold tracking-[-0.03em]">{c.name}</h3>
+          <p class="mt-3 text-lg text-balance text-ink-2 md:min-h-14" data-fill={`trial-${i}`}>
+            {job.trial[i]}
+          </p>
+          <p class="mt-4 font-semibold text-accent">{c.best}</p>
+        </li>
+      ))}
+    </ul>
+
+    <p
+      class="mt-20 max-w-3xl text-2xl leading-snug font-medium tracking-tight sm:text-3xl"
+      data-reveal
+    >
+      You’ll know which one fits, what it costs to run and where it still needs a person. If none of
+      them fits, we’ll tell you before you pay for a build.
+    </p>
+    <p class="mt-6 text-sm text-muted" data-reveal>
+      <a
+        class="underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+        href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/one-year-of-agentic-ai-six-lessons-from-the-people-doing-the-work"
+        rel="noopener"
+        set:text="McKinsey"
+      />
+      gives leaders similar advice: weigh up an agent as you would a person joining your team.
+    </p>
+  </div>
+</section>

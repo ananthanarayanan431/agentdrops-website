@@ -1,23 +1,39 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Cta from '@/components/sections/Cta.astro';
-import Differentiators from '@/components/sections/Differentiators.astro';
-import Faq from '@/components/sections/Faq.astro';
-import Hero from '@/components/sections/Hero.astro';
-import LabTeaser from '@/components/sections/LabTeaser.astro';
-import Method from '@/components/sections/Method.astro';
-import Problem from '@/components/sections/Problem.astro';
-import ServicesGrid from '@/components/sections/ServicesGrid.astro';
+import BreakIt from '@/components/home/BreakIt.astro';
+import BuildIt from '@/components/home/BuildIt.astro';
+import DepthGauge from '@/components/layout/DepthGauge.astro';
+import KeepIt from '@/components/home/KeepIt.astro';
+import ProblemPicker from '@/components/home/ProblemPicker.astro';
+import RightFit from '@/components/home/RightFit.astro';
+import ShortLeash from '@/components/home/ShortLeash.astro';
 import { site } from '@/config/site';
+import { writeBrief } from '@/lib/brief';
+
+// The problem shown until the visitor picks their own.
+const brief = writeBrief({ job: 'phone', who: 'customers', fear: 'invent' });
 ---
 
 <BaseLayout title={site.name}>
-  <Hero />
-  <Problem />
-  <ServicesGrid />
-  <LabTeaser />
-  <Method />
-  <Differentiators />
-  <Faq />
-  <Cta />
+  <DepthGauge
+    steps={[
+      ['question', 'Question'],
+      ['experiment', 'Experiment'],
+      ['evidence', 'Evidence'],
+      ['build', 'Build'],
+      ['drop', 'Drop'],
+      ['measure', 'Measure'],
+    ]}
+  />
+  <ProblemPicker brief={brief} />
+  <BreakIt brief={brief} />
+  <RightFit brief={brief} />
+  <BuildIt brief={brief} />
+  <ShortLeash />
+  <KeepIt brief={brief} />
 </BaseLayout>
+
+<script>
+  import { startHome } from '@/scripts/home';
+  startHome();
+</script>

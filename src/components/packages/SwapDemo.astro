@@ -1,0 +1,16 @@
+---
+/** The silent redirect from endofmodel's README: one model asked for, another answers. */
+const label = 'text-sm font-semibold';
+const model = 'mt-2 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl';
+---
+
+<div>
+  <p class={label}>You asked for</p>
+  <p class:list={[model, 'text-accent']}>gpt-4o</p>
+  <p class:list={[label, 'mt-9']}>What answered</p>
+  <p class={model}>gpt-6.1-terra</p>
+  <p class="mt-9 border-l-4 border-accent pl-5 text-lg">
+    The app keeps working, so it’s easy to miss. endofmodel warns you when it happens.
+  </p>
+  <p class="mt-4 text-sm text-muted">An example from the package’s documentation.</p>
+</div>

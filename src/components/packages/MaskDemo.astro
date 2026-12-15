@@ -1,0 +1,58 @@
+---
+/** Type a message and see what the model would receive. Runs entirely in the browser. */
+import { mask } from '@/lib/mask';
+
+const example = 'Hi, I’m Ravi. Email me at ravi@example.com or call 98450 12345.';
+---
+
+<div data-mask>
+  <label class="block">
+    <span class="font-semibold">Type what a customer might send</span>
+    <textarea
+      data-mask-input
+      rows="3"
+      maxlength="280"
+      spellcheck="false"
+      autocomplete="off"
+      class="mt-3 block w-full resize-none rounded-3xl rounded-bl-md border border-accent/25 bg-white px-6 py-4 text-lg text-ink"
+      set:text={example}
+    />
+  </label>
+  <p class="mt-7 font-semibold" id="mask-label">
+    What the model sees
+  </p>
+  <p
+    data-mask-output
+    aria-labelledby="mask-label"
+    role="group"
+    class="mt-3 min-h-28 rounded-3xl rounded-br-md bg-brand px-6 py-4 text-lg [overflow-wrap:anywhere] whitespace-pre-wrap text-brand-ink"
+    set:html={mask(example)
+      .map((p) => {
+        const text = p.text.replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+        return p.masked ? `<mark class="mask">${text}</mark>` : text;
+      })
+      .join('')}
+  />
+  <p class="mt-4 text-sm text-muted">A simplified demo. What you type stays in this browser.</p>
+</div>
+
+<script>
+  import { mask } from '@/lib/mask';
+
+  const root = document.querySelector('[data-mask]')!;
+  const input = root.querySelector('textarea')!;
+  const output = root.querySelector('[data-mask-output]')!;
+  const render = () =>
+    output.replaceChildren(
+      ...mask(input.value).map((part) => {
+        if (!part.masked) return part.text;
+        const mark = document.createElement('mark');
+        mark.className = 'mask';
+        mark.textContent = part.text;
+        return mark;
+      }),
+    );
+  input.addEventListener('input', render);
+  // Browsers restore what was typed on reload.
+  render();
+</script>

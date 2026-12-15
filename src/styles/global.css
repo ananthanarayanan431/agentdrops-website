@@ -39,6 +39,7 @@
   --brand: #0b2a6b;
   --brand-2: #071b47;
   --brand-ink: #ffffff;
+  --night: #050a1a;
 }
 
 @theme inline {
@@ -59,6 +60,7 @@
   --color-brand-2: var(--brand-2);
   --color-brand-ink: var(--brand-ink);
   --color-ok: var(--ok);
+  --color-night: var(--night);
 }
 
 @layer base {
@@ -108,67 +110,170 @@
     }
   }
 
-  /* The faint lab grid behind the hero and the CTA. */
-  .lab-grid {
-    background-image:
-      linear-gradient(
-        to right,
-        color-mix(in oklab, var(--line) 70%, transparent) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        to bottom,
-        color-mix(in oklab, var(--line) 70%, transparent) 1px,
-        transparent 1px
-      );
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+  /* Depth: white at the surface, navy at the bottom. */
+  .depth-1 {
+    background: linear-gradient(#dee9ff, #d3e1ff);
+  }
+  .depth-2 {
+    background: linear-gradient(#d3e1ff, #bdd1ff);
+  }
+  .depth-1-2 {
+    background: #d3e1ff;
+  }
+  :is(.depth-1, .depth-1-2, .depth-2) {
+    --muted: #444c60;
+  }
+  .home-title {
+    font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .big-number {
+    font-size: clamp(4.5rem, 10vw, 9rem);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
   }
 
-  /* Ripple rings that spread out from the drop in the hero. */
-  .ripple {
-    transform-origin: center;
-    transform-box: fill-box;
-    animation: ripple 4.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  /* Lab exercise: replies share one spot, so the page never jumps between them. */
+  .spot[data-live] .spot-deck {
+    display: grid;
+  }
+  .spot[data-live] .spot-deck > li {
+    grid-area: 1 / 1;
+    margin: 0;
+  }
+  .spot[data-live] .spot-deck > li:not([data-current]),
+  .spot[data-live]:not([data-judged]) [data-spot-rule] {
+    visibility: hidden;
+  }
+  .spot-drop {
+    fill: transparent;
+    stroke: var(--accent);
+    stroke-width: 2;
+    overflow: visible;
+    transition: fill 0.4s;
+  }
+  .spot-drop[data-call='good'] {
+    fill: var(--accent);
+  }
+  .spot-drop[data-call='bad'] {
+    fill: #ffffff;
+    stroke-dasharray: 4 3;
+  }
+
+  /* A masked value in the redactllm demo. */
+  .mask {
+    border-radius: 0.4em;
+    background: #ffffff;
+    padding: 0.05em 0.35em;
+    color: var(--brand);
+    font-weight: 600;
+  }
+
+  /* A gap in the homepage sentence: a native select that reads as part of it. */
+  .blank {
+    field-sizing: content;
+    max-width: 100%;
+    cursor: pointer;
+    appearance: none;
+    border-bottom: 3px solid var(--accent-2);
+    padding: 0 1.1em 0 0.1em;
+    color: var(--accent-2);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f4fd6' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      right center / 0.7em no-repeat;
+    line-height: 1.25;
+    transition: background-color 0.2s;
+  }
+  .blank:hover {
+    background-color: color-mix(in srgb, var(--accent-2) 8%, transparent);
+  }
+  .blank option {
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .brief {
+    box-shadow:
+      0 0 0 1px rgb(11 42 107 / 0.08),
+      0 40px 80px -30px rgb(11 42 107 / 0.35);
+  }
+
+  .service-match {
+    display: none;
+  }
+  .service[data-match] .service-match {
+    display: inline-block;
+  }
+
+  /* Each level of freedom sits deeper than the last. */
+  @media (min-width: 1024px) {
+    .level {
+      padding-top: calc(var(--level) * 3.5rem);
+    }
+  }
+
+  .gauge {
+    position: fixed;
+    top: 50%;
+    right: 1.5rem;
+    z-index: 30;
+    display: none;
+    height: 17rem;
+    translate: 0 -50%;
+    color: var(--brand);
+    transition: color 0.4s;
+  }
+  .gauge[data-deep] {
+    color: #ffffff;
+  }
+  @media (min-width: 1440px) {
+    .gauge {
+      display: block;
+    }
+  }
+  /* Placed by CSS, so it is right even if the gauge was hidden when the section changed. */
+  .gauge-drop {
+    position: absolute;
+    top: calc((100% - 1.25rem) * var(--depth, 0));
+    right: 0;
+    width: 0.875rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .gauge-drop {
+      transition: top 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+  .gauge-link {
+    display: block;
+    height: 1.25rem;
+    padding-right: 1.6rem;
+    text-align: right;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+  }
+  .gauge-link span {
     opacity: 0;
   }
-  .ripple:nth-of-type(2) {
-    animation-delay: 1.6s;
+  .gauge-link:is(:hover, :focus-visible, [aria-current]) span {
+    opacity: 1;
   }
-  .ripple:nth-of-type(3) {
-    animation-delay: 3.2s;
-  }
-  @keyframes ripple {
-    0% {
-      transform: scale(0.2);
-      opacity: 0.7;
-    }
-    100% {
-      transform: scale(1);
-      opacity: 0;
-    }
+  .gauge-link:not([aria-current])::after {
+    position: absolute;
+    right: 5px;
+    width: 4px;
+    height: 4px;
+    margin-top: -0.75rem;
+    border-radius: 50%;
+    background: currentColor;
+    content: '';
   }
 
-  .drop-fall {
-    animation: drop-fall 4.8s cubic-bezier(0.5, 0, 0.75, 0) infinite;
-  }
-  @keyframes drop-fall {
-    0% {
-      transform: translateY(-40px);
-      opacity: 0;
-    }
-    15% {
-      opacity: 1;
-    }
-    30%,
-    100% {
-      transform: translateY(0);
-      opacity: 0;
-    }
-  }
-
-  /* Text blocks of running copy on content pages. */
-  .prose-ad p + p {
-    margin-top: 1.1em;
+  /* A method step the reader has not reached yet. */
+  [data-pending] .step-dot {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--muted);
   }
 }

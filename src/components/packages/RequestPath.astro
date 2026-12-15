@@ -1,0 +1,78 @@
+---
+/** One agent request from start to finish, and which package steps in where. */
+const steps = [
+  {
+    moment: 'It gets its tools ready',
+    checks: [['toolglot', 'rewrites them so the provider accepts them.']],
+  },
+  {
+    moment: 'It picks a model',
+    checks: [['endofmodel', 'warns you if that model is retired or about to be.']],
+  },
+  {
+    moment: 'The request leaves',
+    checks: [['redactllm', 'masks the private details first.']],
+  },
+  {
+    moment: 'The answer comes back',
+    checks: [
+      ['redactllm', 'puts the real details back in.'],
+      ['endofmodel', 'checks which model replied.'],
+    ],
+  },
+  {
+    moment: 'The agent acts',
+    checks: [['toolglot', 'checks the action against your original limits.']],
+  },
+];
+---
+
+<section
+  id="together"
+  class="depth-1-2 scroll-mt-16 py-28 sm:py-40"
+  aria-labelledby="together-title"
+>
+  <div class="wrap grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+    <div class="self-start lg:sticky lg:top-32">
+      <h2 id="together-title" class="home-title" data-reveal>
+        Follow one request.
+      </h2>
+      <p class="mt-6 max-w-md text-lg text-ink-2 sm:text-xl" data-reveal>
+        Each time your agent asks a model for something, there are five moments where it can go
+        wrong. This is where each package steps in.
+      </p>
+      <p class="mt-6 max-w-md text-lg text-ink-2" data-reveal>
+        Every package works on its own. Start with the one you need, and add the others when you’re
+        ready.
+      </p>
+    </div>
+    <div class="relative" data-method>
+      <span class="absolute top-2 bottom-2 left-5 w-px bg-accent/20" aria-hidden="true"></span>
+      <span
+        data-method-progress
+        class="absolute top-2 bottom-2 left-5 w-px origin-top bg-accent"
+        aria-hidden="true"
+      ></span>
+      <ol>
+        {steps.map((step, i) => (
+          <li data-method-step class="relative pb-14 pl-16 last:pb-0">
+            <span class="step-dot absolute top-0 left-0 flex size-10 items-center justify-center rounded-full border border-accent bg-accent text-sm font-semibold text-accent-ink transition-colors duration-300">
+              {i + 1}
+            </span>
+            <h3 class="text-3xl font-semibold tracking-[-0.03em]">{step.moment}</h3>
+            {step.checks.map(([name, does]) => (
+              <p class="mt-2 text-lg text-ink-2">
+                <a
+                  href={`#${name}`}
+                  class="font-semibold text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
+                  set:text={name}
+                />
+                {does}
+              </p>
+            ))}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

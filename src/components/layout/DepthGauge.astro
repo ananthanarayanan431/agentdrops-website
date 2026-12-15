@@ -1,0 +1,28 @@
+---
+/** How deep the visitor is: a drop that sinks past the sections of the page. */
+interface Props {
+  /** Section ids with their labels, top to bottom. */
+  steps: [id: string, label: string][];
+}
+const { steps } = Astro.props;
+---
+
+<nav data-gauge aria-label="On this page" class="gauge">
+  <svg data-gauge-drop viewBox="0 0 24 32" class="gauge-drop" aria-hidden="true">
+    <path fill="currentColor" d="M12 0c5 8 11 14 11 21a11 11 0 0 1-22 0C1 14 7 8 12 0Z"></path>
+  </svg>
+  <ol class="flex h-full flex-col justify-between">
+    {steps.map(([id, label]) => (
+      <li>
+        <a href={`#${id}`} class="gauge-link">
+          <span>{label}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<script>
+  import { startGauge } from '@/scripts/gauge';
+  startGauge(document.querySelector<HTMLElement>('[data-gauge]')!);
+</script>

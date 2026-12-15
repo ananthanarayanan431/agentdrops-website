@@ -3,56 +3,32 @@
  * happen in one place. Outside figures carry a source in `sources`.
  */
 
-export const hero = {
-  eyebrow: 'Research-first AI company',
-  title: 'We experiment first.',
-  titleAccent: 'Then we drop it for you.',
-  lede: 'AgentDrops builds agentic products, voice agents and custom software. Every one starts as an experiment in our lab, tested against real conditions, before a line of production code is written for you.',
-  primary: { label: 'Start with an experiment', href: '/contact/' },
-  secondary: { label: 'See how the lab works', href: '/lab/' },
-};
-
-/** The industry numbers behind the research-first approach. */
-export const problem = {
-  eyebrow: 'Why research first',
-  title: 'AI has a production problem, not a model problem.',
-  lede: 'Most AI projects go straight from a demo to a deadline. The step in between, the one that answers whether it works, is the step that gets skipped.',
-  stats: [
-    {
-      value: '88%',
-      label: 'of enterprise AI proofs of concept never reach wide deployment.',
-      source: 'IDC with Lenovo, via CIO.com, 2025',
-    },
-    {
-      value: '40%+',
-      label: 'of agentic AI projects are expected to be canceled by the end of 2027.',
-      source: 'Gartner, 2025',
-    },
-  ],
-  close:
-    'None of those failures is about the model being too weak. They come from questions nobody asked first: what does success look like, where does it break, what does each task cost, and what happens when it goes wrong. We answer those before we build. That is the whole company.',
-};
-
-export type ServiceIcon = 'bot' | 'voice' | 'code' | 'flask' | 'workflow';
-
 export interface Service {
   slug: string;
-  icon: ServiceIcon;
   name: string;
-  short: string;
+  /** The trouble that brings people here, in their own words. */
+  symptom: string;
+  /** The business result, in the buyer's words. */
+  outcome: string;
   summary: string;
   points: string[];
+  /** Sensible first projects. */
+  examples: string[];
+  /** How the work is judged. */
+  measure: string;
+  /** When to spend the money elsewhere. Completes "You don’t need this if". */
+  skipIf: string;
   note?: string;
 }
 
 export const services: Service[] = [
   {
     slug: 'agentic-products',
-    icon: 'bot',
+    symptom: 'Work sits for days because it spans three systems.',
     name: 'Agentic products',
-    short: 'Agents that take a goal and finish real work.',
+    outcome: 'Clear the work that piles up between your systems.',
     summary:
-      'AI agents that take a goal, use your tools and data, and complete real work. Not chatbots with ambitions.',
+      'AI agents that take a goal, use your tools and data, and complete real work. Each one has limits on what it can do alone.',
     points: [
       'Multi-step agents for operations, support, sales, finance and internal workflows',
       'Tool use and integrations with your CRM, ERP, ticketing, databases and APIs',
@@ -60,12 +36,15 @@ export const services: Service[] = [
       'Guardrails, permission scopes, human approval and kill switches by default',
       'Evaluation suites that prove an agent does the job before it gets write access',
     ],
+    examples: ['Order exceptions', 'ticket triage', 'quote follow-ups'],
+    measure: 'Tasks finished without correction, and cost per task',
+    skipIf: 'The steps never change. Plain automation is cheaper and easier to trust.',
   },
   {
     slug: 'voice-agents',
-    icon: 'voice',
+    symptom: 'The phone rings and nobody can get to it.',
     name: 'Voice agents',
-    short: 'Phone and in-app agents that hold a real conversation.',
+    outcome: 'Answer every call, including the ones after hours.',
     summary:
       'Voice agents that answer, qualify, book and follow up, and know when to hand the call to a person.',
     points: [
@@ -75,13 +54,16 @@ export const services: Service[] = [
       'Multilingual and accent-aware conversations',
       'Telephony and contact-centre integration, call analytics and QA',
     ],
+    examples: ['Appointment booking', 'lead qualification', 'payment reminders'],
+    measure: 'Calls resolved, response delay and clean hand-offs to a person',
+    skipIf: 'You get a handful of calls a day. A person will do it better.',
     note: 'People answer each other in under about 300 ms. We measure our voice agents against that bar, not against a demo.',
   },
   {
     slug: 'custom-software',
-    icon: 'code',
+    symptom: 'The whole process lives in one spreadsheet.',
     name: 'Custom software',
-    short: 'When the answer is software, not an agent.',
+    outcome: 'Replace the spreadsheet holding the process together.',
     summary:
       'Web platforms, internal tools, mobile apps and APIs, built on modern typed stacks your team can own.',
     points: [
@@ -91,12 +73,15 @@ export const services: Service[] = [
       'AI features embedded into products you already run',
       'Typed, tested and documented, built to be maintained by your team',
     ],
+    examples: ['Client portals', 'operations dashboards', 'internal tools'],
+    measure: 'Hours saved, and whether your team uses it',
+    skipIf: 'A product you can buy today already does the job.',
   },
   {
     slug: 'applied-research',
-    icon: 'flask',
+    symptom: 'Everyone says AI can do it. Nobody can prove it.',
     name: 'Applied research',
-    short: 'Know whether it works before you commit.',
+    outcome: 'Find out if it works before you commit the budget.',
     summary:
       'Feasibility sprints, model evaluations and prototypes for teams that need evidence before a budget.',
     points: [
@@ -105,12 +90,15 @@ export const services: Service[] = [
       'Evaluation design: the test sets and success metrics your system will be judged by',
       'Prototypes, with a written report of what worked, what didn’t and why',
     ],
+    examples: ['Feasibility sprint', 'vendor comparison', 'accuracy audit'],
+    measure: 'A clear go or no-go, with the data behind it',
+    skipIf: 'You already have the evidence and only need the build.',
   },
   {
     slug: 'automation',
-    icon: 'workflow',
+    symptom: 'We type the same thing into two places.',
     name: 'AI automation',
-    short: 'Connect the tools you already use.',
+    outcome: 'Stop retyping what another system already knows.',
     summary:
       'Workflow automation, document AI and retrieval over your own knowledge, with monitoring once it is live.',
     points: [
@@ -119,47 +107,43 @@ export const services: Service[] = [
       'Retrieval (RAG) over your knowledge base, built for accuracy and speed',
       'Monitoring and observability for AI systems already in production',
     ],
+    examples: ['Invoice intake', 'document sorting', 'knowledge search'],
+    measure: 'Documents handled correctly, and minutes saved on each',
+    skipIf: 'The process changes every week. Settle the process first.',
   },
 ];
 
 /** Lab to Drop: the method every project follows. */
 export const method = {
-  eyebrow: 'How we work',
   title: 'From lab to drop, in six steps.',
   lede: 'Every project follows the same path. If the experiments say an idea will not work, you hear it at step three, before you have paid for a build.',
   steps: [
     {
-      n: '01',
       name: 'Question',
       body: 'We define the job, the user and what success means, in numbers.',
       out: 'A one-page brief with success criteria',
     },
     {
-      n: '02',
       name: 'Experiment',
       body: 'We test models, prompts, tools and architectures against real cases and edge cases.',
       out: 'An experiment log of what we tried and measured',
     },
     {
-      n: '03',
       name: 'Evidence',
       body: 'We show you accuracy, latency, cost per task and failure modes.',
       out: 'A go or no-go decision, made on data',
     },
     {
-      n: '04',
       name: 'Build',
       body: 'We build the production version on the approach the evidence picked.',
       out: 'Working software, tested and reviewed',
     },
     {
-      n: '05',
       name: 'Drop',
       body: 'We release it into your business with monitoring, guardrails and a rollback plan.',
       out: 'A live product, not a pilot',
     },
     {
-      n: '06',
       name: 'Measure',
       body: 'We track it against the criteria from step one and keep improving it.',
       out: 'Ongoing reports and iterations',
@@ -168,30 +152,24 @@ export const method = {
   closer: 'A fast “no” is a result too.',
 };
 
-export const differentiators = [
+/** What the client holds at the end of the research, build or no build. */
+export const deliverables = [
+  { title: 'The brief', body: 'One page: the job, the user and what success means in numbers.' },
   {
-    title: 'Research is the first deliverable',
-    body: 'You see the experiments, not just the demo. The log is yours to keep.',
+    title: 'The test set',
+    body: 'Your real cases with the right answers, ready to judge any vendor.',
   },
   {
-    title: 'Success criteria before code',
-    body: 'Every project starts with how it will be measured, agreed in writing.',
+    title: 'The experiment log',
+    body: 'Every approach we tried, what it scored and why it lost.',
   },
   {
-    title: 'Built for production, not pilots',
-    body: 'We design for the small share of AI projects that ship, from day one.',
+    title: 'The cost model',
+    body: 'What each task costs to run, and what that means at your volume.',
   },
   {
-    title: 'Safe by default',
-    body: 'Least-privilege access, human approval on risky actions, audit logs and kill switches are part of the build.',
-  },
-  {
-    title: 'Model-agnostic',
-    body: 'We use the model the evidence picks, and switch when a better one arrives.',
-  },
-  {
-    title: 'You own everything',
-    body: 'Code, prompts, evaluation sets and documentation belong to you.',
+    title: 'The recommendation',
+    body: 'Build, change or stop, with our reasons in plain language.',
   },
 ];
 
@@ -242,6 +220,22 @@ export const labRules = [
   'Results are measured on real cases, not on hand-picked examples.',
 ];
 
+/** How an experiment can end. */
+export const outcomes = [
+  {
+    name: 'Drop',
+    body: 'The success line held. We build the production version on the approach that won.',
+  },
+  {
+    name: 'Iterate',
+    body: 'Close, but not there. We change one thing, write a new record and run it again.',
+  },
+  {
+    name: 'Stop',
+    body: 'The kill rule fired. You get the data and our reasons, before any build budget is spent.',
+  },
+];
+
 export const principles = [
   { title: 'Experiment before you build.', body: 'The lab comes first. Always.' },
   {
@@ -267,6 +261,14 @@ export const audiences = [
 ];
 
 export const faq = [
+  {
+    q: 'What does it cost?',
+    a: 'It depends on the job, so we price in two parts. The first experiment comes with a written scope, timeline and price before you commit. The build is quoted after the evidence is in, when we both know what it involves.',
+  },
+  {
+    q: 'Does our data need to be ready?',
+    a: 'No. Messy data is normal, and finding out how messy is part of the experiment. To start, we need a sample of real cases and someone who knows what a right answer looks like.',
+  },
   {
     q: 'What does “research-first” mean in practice?',
     a: 'Before we build anything, we run short experiments on your real cases: which models work, how fast, at what cost and where they fail. You get the results and a go or no-go recommendation before any production build starts.',
@@ -294,35 +296,43 @@ export const faq = [
 ];
 
 export const story = {
-  eyebrow: 'Company',
   title: 'Researchers who ship.',
+  lede: 'We build agents, voice and software for businesses, and we test every idea before we build it.',
   paragraphs: [
-    'AgentDrops is a research-first AI company. We build agentic products, voice agents and custom software, and we test every idea in our lab before we build it for you.',
-    'We started from a simple observation: most AI projects fail between the demo and production, and they fail for reasons that could have been found in a week of honest experiments. So we made those experiments the first thing we do.',
-    'What survives the lab is what we build. What we build, we drop: released into your business as a working product, with the evidence that it works.',
+    'We started from a simple observation. AI projects often fail between the demo and production, for reasons that honest experiments could have found first.',
+    'So we made those experiments the first thing we do. They come before the proposal for a build, before the timeline and before the big invoice.',
+    'What survives the lab is what we build. It arrives in your business as a working product, with the evidence that it works.',
   ],
   name: {
     title: 'Why “AgentDrops”',
-    body: 'An agent acts on your behalf. A drop is a release that has earned its way out of the lab. Put together, that is the promise: agents and software that arrive working, because they were proven first.',
+    parts: [
+      { word: 'Agent', meaning: 'Someone who acts on your behalf, inside limits you set.' },
+      { word: 'Drop', meaning: 'A release that has earned its way out of the lab.' },
+    ],
+    promise:
+      'Together, that’s the promise: agents and software that arrive working, because they were proven first.',
   },
 };
 
 export const cta = {
   title: 'Bring us the idea. We’ll bring the evidence.',
   body: 'Tell us what you want to build. We will tell you how we would test it, and what a first experiment would show.',
-  label: 'Start a conversation',
-  href: '/contact/',
+  label: 'Drop us a problem',
+  href: '/',
 };
 
 export const sources = [
   {
-    label:
-      'CIO.com, 25 March 2025: IDC and Lenovo research finds 88% of AI proofs of concept never reach wide deployment',
-    href: 'https://www.cio.com/article/3850763/88-of-ai-pilots-fail-to-reach-production-but-thats-not-all-on-it.html',
+    label: 'Deloitte, State of AI in the Enterprise, January 2026: survey of 3,235 leaders',
+    href: 'https://www.deloitte.com/us/en/about/press-room/state-of-ai-report-2026.html',
   },
   {
     label: 'Gartner, 25 June 2025: over 40% of agentic AI projects will be canceled by end of 2027',
     href: 'https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027',
+  },
+  {
+    label: 'McKinsey, September 2025: six lessons from a year of agentic AI',
+    href: 'https://www.mckinsey.com/capabilities/quantumblack/our-insights/one-year-of-agentic-ai-six-lessons-from-the-people-doing-the-work',
   },
   {
     label: 'Human conversational turn-taking, Journal of Cognition, 2023',
