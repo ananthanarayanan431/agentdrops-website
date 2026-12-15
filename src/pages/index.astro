@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import BreakIt from '@/components/home/BreakIt.astro';
 import BuildIt from '@/components/home/BuildIt.astro';
 import CostOfMistakes from '@/components/home/CostOfMistakes.astro';
-import DepthGauge from '@/components/home/DepthGauge.astro';
+import DepthGauge from '@/components/layout/DepthGauge.astro';
 import KeepIt from '@/components/home/KeepIt.astro';
 import ProblemPicker from '@/components/home/ProblemPicker.astro';
 import ShortLeash from '@/components/home/ShortLeash.astro';
@@ -15,7 +15,16 @@ const brief = writeBrief({ job: 'phone', who: 'customers', fear: 'invent' });
 ---
 
 <BaseLayout title={site.name}>
-  <DepthGauge />
+  <DepthGauge
+    steps={[
+      ['question', 'Question'],
+      ['experiment', 'Experiment'],
+      ['evidence', 'Evidence'],
+      ['build', 'Build'],
+      ['drop', 'Drop'],
+      ['measure', 'Measure'],
+    ]}
+  />
   <ProblemPicker brief={brief} />
   <BreakIt brief={brief} />
   <CostOfMistakes />

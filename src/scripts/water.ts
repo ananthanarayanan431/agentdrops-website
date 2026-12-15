@@ -55,12 +55,14 @@ export function startWater(canvas: HTMLCanvasElement): Water {
     const { data } = image;
     for (let r = 0; r < rows; r++) {
       const depth = r / rows;
+      // Ripples settle near the bottom, so the section edge never cuts one off.
+      const calm = Math.min(1, (1 - depth) * 3);
       for (let c = 0; c < cols; c++) {
         const i = r * cols + c;
         // Light falls from the top left, so slopes facing away from it go blue.
         const slope = c && r ? now[i - 1] - now[i] + (now[i - cols] - now[i]) : 0;
         // tanh keeps big waves soft instead of clipping them flat.
-        const shade = 90 * Math.tanh(slope * 0.07);
+        const shade = 90 * calm * Math.tanh(slope * 0.07);
         data[i * 4] = TOP[0] + (BOTTOM[0] - TOP[0]) * depth - shade;
         data[i * 4 + 1] = TOP[1] + (BOTTOM[1] - TOP[1]) * depth - shade * 0.68;
         data[i * 4 + 2] = TOP[2] + (BOTTOM[2] - TOP[2]) * depth - shade * 0.14;

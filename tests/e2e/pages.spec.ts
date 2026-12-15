@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test';
 
 const pages = [
   { path: '/', h1: 'Drop us a problem.' },
-  { path: '/services/', h1: 'Agents, voice and software. Proven before they’re built.' },
-  { path: '/lab/', h1: 'We find out if it works before you pay for it to be built.' },
+  { path: '/services/', h1: 'Start with what hurts.' },
+  { path: '/lab/', h1: 'Find out before you pay.' },
   { path: '/company/', h1: 'Researchers who ship.' },
   { path: '/contact/', h1: 'Tell us what you want to build.' },
 ];
@@ -133,3 +133,65 @@ for (const { path } of pages)
     );
     expect(overflow).toBe(0);
   });
+
+test('a service opens the homepage with a matching problem filled in', async ({ page }) => {
+  await page.goto('/services/');
+  await page
+    .getByRole('region', { name: 'AI automation' })
+    .getByRole('link', { name: 'See how we’d test it' })
+    .click();
+  await expect(page.getByRole('combobox', { name: 'The job' })).toHaveValue('questions');
+  await expect(
+    page.getByRole('article', { name: 'Your experiment brief' }).getByRole('heading'),
+  ).toContainText('answer questions');
+});
+
+test('an unknown problem in the address is ignored', async ({ page }) => {
+  await page.goto('/?job=nonsense');
+  await expect(page.getByRole('combobox', { name: 'The job' })).toHaveValue('phone');
+});
+
+test('the lab exercise misses the line, replies to either choice and can restart', async ({
+  page,
+}) => {
+  await page.goto('/lab/');
+  const run = page.getByRole('button', { name: 'Lock it in and run the test' });
+  for (const [choice, reply] of [
+    ['That’s close enough', 'so it can’t move'],
+    ['Keep my line', 'you’d fit in here'],
+  ]) {
+    await page.getByRole('slider').fill('80');
+    await run.click();
+    await expect(page.getByText('It got 77. You said 80.')).toBeVisible();
+    await page.getByRole('button', { name: choice }).click();
+    await expect(page.getByText(reply)).toBeVisible();
+    await page.getByRole('button', { name: 'Try it again' }).click();
+    await expect(run).toBeVisible();
+  }
+});
+
+test('the depth gauge follows a jump down the page and back', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/lab/');
+  const here = page.getByRole('navigation', { name: 'On this page' }).locator('[aria-current]');
+  await expect(here).toHaveText('Start');
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await expect(here).toHaveText('Outcomes');
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(here).toHaveText('Start');
+});
+
+test('the headline figures sit on the first screen and link to their sources', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const figures = page.getByRole('list', { name: 'Why we test first' });
+  await expect(figures).toBeInViewport({ ratio: 1 });
+  await expect(figures.getByRole('link', { name: 'Deloitte, 2026' })).toHaveAttribute(
+    'href',
+    /deloitte\.com/,
+  );
+  await expect(figures.getByRole('link', { name: 'Gartner, 2025' })).toHaveAttribute(
+    'href',
+    /gartner\.com/,
+  );
+});

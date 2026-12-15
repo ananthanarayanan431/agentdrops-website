@@ -18,6 +18,24 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
       gsap.to(els, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out' }),
   });
 
+  // Long copy inks in word by word as it is read.
+  for (const block of document.querySelectorAll<HTMLElement>('[data-ink]')) {
+    const words = block.textContent!.trim().split(/\s+/);
+    block.replaceChildren(
+      ...words.flatMap((word) => {
+        const span = document.createElement('span');
+        span.textContent = word;
+        return [span, ' '];
+      }),
+    );
+    gsap.from(block.children, {
+      opacity: 0.2,
+      stagger: 0.1,
+      ease: 'none',
+      scrollTrigger: { trigger: block, start: 'top 80%', end: 'bottom 50%', scrub: true },
+    });
+  }
+
   const method = document.querySelector<HTMLElement>('[data-method]');
   if (method) {
     gsap.from('[data-method-progress]', {

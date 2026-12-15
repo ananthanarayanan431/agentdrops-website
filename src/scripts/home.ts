@@ -2,6 +2,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { site } from '@/config/site';
+import { jobs } from '@/data/problems';
 import { briefEmail, briefLines, tally, writeBrief, type Brief } from '@/lib/brief';
 import { startWater, type Water } from './water';
 
@@ -68,11 +69,21 @@ function startPicker(water: Water) {
   const form = one<HTMLFormElement>('[data-picker]');
   const status = one('[data-picker-status]');
   let running: gsap.core.Timeline | undefined;
+  const chosen = () => {
+    const { job, who, fear } = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    return writeBrief({ job, who, fear });
+  };
+
+  // Links such as /?job=phone arrive with that problem already dropped in.
+  const asked = new URLSearchParams(location.search).get('job');
+  if (jobs.some((j) => j.id === asked))
+    form.querySelector<HTMLSelectElement>('[name="job"]')!.value = asked!;
+  // Also covers browsers that restore the last choice on reload.
+  fill(chosen());
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const { job, who, fear } = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    const brief = writeBrief({ job, who, fear });
+    const brief = chosen();
     const land = () => {
       fill(brief);
       status.textContent = `Brief ready: ${brief.question}`;
@@ -105,33 +116,8 @@ function startTally() {
   update();
 }
 
-function startGauge() {
-  const gauge = one('[data-gauge]');
-  const steps = [...document.querySelectorAll<HTMLElement>('[data-step]')];
-  const links = [...gauge.querySelectorAll('a')];
-  const reach = (i: number) => {
-    links.forEach((a, n) => {
-      if (n === i) a.setAttribute('aria-current', 'step');
-      else a.removeAttribute('aria-current');
-    });
-    gauge.toggleAttribute('data-deep', 'deep' in steps[i].dataset);
-    // The drop sits beside the current step.
-    const y = (gauge.clientHeight - 20) * (i / (steps.length - 1));
-    gsap.to('[data-gauge-drop]', { y, duration: isStill() ? 0 : 0.6, ease: 'power3.out' });
-  };
-  steps.forEach((step, i) =>
-    ScrollTrigger.create({
-      trigger: step,
-      start: 'top 50%',
-      end: 'bottom 50%',
-      onToggle: ({ isActive }) => isActive && reach(i),
-    }),
-  );
-}
-
 export function startHome() {
   gsap.registerPlugin(ScrollTrigger);
   startPicker(startWater(one<HTMLCanvasElement>('[data-water]')));
   startTally();
-  startGauge();
 }

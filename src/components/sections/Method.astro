@@ -1,58 +1,54 @@
 ---
-import SectionHeader from '@/components/ui/SectionHeader.astro';
 import { method } from '@/data/company';
 
+interface Props {
+  id: string;
+  class?: string;
+}
+const { id, class: className } = Astro.props;
 /** The go or no-go step. */
 const DECISION = 2;
 ---
 
-<section class="border-y border-line bg-bg-2 py-24 sm:py-32" aria-labelledby="method-title">
+<section id={id} class:list={['py-28 sm:py-40', className]} aria-labelledby="method-title">
   <div class="wrap grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-    <div class="self-start lg:sticky lg:top-28">
-      <SectionHeader
-        id="method-title"
-        eyebrow={method.eyebrow}
-        title={method.title}
-        lede={method.lede}
-      />
-      <p class="mt-8 text-xl font-semibold tracking-tight text-accent">{method.closer}</p>
+    <div class="self-start lg:sticky lg:top-32">
+      <h2 id="method-title" class="home-title" data-reveal>
+        {method.title}
+      </h2>
+      <p class="mt-6 max-w-md text-lg text-ink-2" data-reveal>
+        {method.lede}
+      </p>
+      <p class="mt-8 text-2xl font-semibold tracking-tight text-accent" data-reveal>
+        {method.closer}
+      </p>
     </div>
 
     <div class="relative" data-method>
-      <span class="absolute top-2 bottom-2 left-5 w-px bg-line" aria-hidden="true"></span>
+      <span class="absolute top-2 bottom-2 left-5 w-px bg-accent/20" aria-hidden="true"></span>
       <span
         data-method-progress
         class="absolute top-2 bottom-2 left-5 w-px origin-top bg-accent"
         aria-hidden="true"
       ></span>
-      <ol class="space-y-5">
+      <ol>
         {method.steps.map((step, i) => (
-          <li data-method-step class="relative pl-16">
-            <span class="step-dot absolute top-5 left-0 flex size-10 items-center justify-center rounded-full border border-accent bg-accent font-mono text-xs text-accent-ink transition-colors duration-300">
-              {step.n}
+          <li data-method-step class="relative pb-14 pl-16 last:pb-0">
+            <span class="step-dot absolute top-0 left-0 flex size-10 items-center justify-center rounded-full border border-accent bg-accent text-sm font-semibold text-accent-ink transition-colors duration-300">
+              {i + 1}
             </span>
-            <div
-              class:list={[
-                'rounded-2xl border p-6 sm:p-7',
-                i === DECISION
-                  ? 'theme-dark border-transparent bg-brand text-ink'
-                  : 'border-line bg-surface',
-              ]}
-            >
-              <div class="flex items-center justify-between gap-4">
-                <h3 class="text-2xl font-semibold tracking-tight">{step.name}</h3>
-                {i === DECISION && (
-                  <span class="rounded-full bg-accent px-3 py-1 font-mono text-xs text-accent-ink">
-                    Go / no-go
-                  </span>
-                )}
-              </div>
-              <p class="mt-2 text-ink-2">{step.body}</p>
-              <p class="mt-5 border-t border-line pt-4 text-sm">
-                <span class="text-ink-2">You get: </span>
-                {step.out}
-              </p>
-            </div>
+            <h3 class="flex flex-wrap items-center gap-3 text-3xl font-semibold tracking-[-0.03em]">
+              {step.name}
+              {i === DECISION && (
+                <span class="rounded-full bg-brand px-3 py-1 text-xs font-semibold tracking-normal text-brand-ink">
+                  Go or no-go
+                </span>
+              )}
+            </h3>
+            <p class="mt-2 text-lg text-ink-2">{step.body}</p>
+            <p class="mt-2 font-medium text-accent">
+              You get: {step.out.charAt(0).toLowerCase() + step.out.slice(1)}
+            </p>
           </li>
         ))}
       </ol>

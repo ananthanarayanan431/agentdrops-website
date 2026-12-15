@@ -1,0 +1,30 @@
+---
+/** The seabed every content page ends on, joined to the footer. */
+import { cta } from '@/data/company';
+---
+
+<section
+  class="theme-dark -mb-24 bg-night py-28 text-center text-ink sm:py-44"
+  aria-labelledby="closing-title"
+>
+  <div class="wrap" data-reveal>
+    <h2 id="closing-title" class="home-title mx-auto max-w-4xl">
+      {cta.title}
+    </h2>
+    <p class="mx-auto mt-6 max-w-xl text-lg text-ink-2">{cta.body}</p>
+    <div class="mt-11 flex flex-wrap items-center justify-center gap-x-8 gap-y-5">
+      <a
+        href={cta.href}
+        class="rounded-full bg-white px-8 py-4 text-lg font-medium text-brand transition-transform duration-200 hover:scale-[1.03] active:scale-95"
+      >
+        {cta.label}
+      </a>
+      <a
+        href="/contact/"
+        class="underline decoration-muted underline-offset-4 hover:decoration-accent"
+      >
+        Or talk to us
+      </a>
+    </div>
+  </div>
+</section>
