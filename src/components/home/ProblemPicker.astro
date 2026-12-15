@@ -1,0 +1,95 @@
+---
+/** The opening: finish a sentence, drop it in the water, and its brief surfaces. */
+import { Droplet } from '@lucide/astro';
+import { audiencesServed, fears, jobs } from '@/data/problems';
+import { briefLines, type Brief } from '@/lib/brief';
+
+interface Props {
+  brief: Brief;
+}
+const { brief } = Astro.props;
+const blanks = [
+  { before: 'We want AI to', name: 'job', label: 'The job', options: jobs },
+  { before: 'for', name: 'who', label: 'Who it is for', options: audiencesServed },
+  { before: 'without', name: 'fear', label: 'What must not happen', options: fears },
+];
+---
+
+<section
+  id="question"
+  data-step
+  class="relative isolate overflow-hidden"
+  aria-labelledby="question-title"
+>
+  <canvas data-water class="absolute inset-0 -z-10 size-full" aria-hidden="true"></canvas>
+
+  <div class="wrap grid items-center gap-12 pt-14 pb-28 sm:pt-20 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:pt-10">
+    <form data-picker>
+      <h1
+        id="question-title"
+        class="text-5xl leading-none font-semibold tracking-[-0.045em] text-accent sm:text-7xl xl:text-[5.5rem]"
+      >
+        Drop us a problem.
+      </h1>
+      <p class="mt-6 max-w-lg text-lg text-pretty text-ink-2">
+        Finish the sentence. You’ll see the experiment we’d run before anyone pays for a build.
+      </p>
+
+      <p class="mt-10 text-[1.7rem] leading-[1.6] font-medium tracking-tight sm:text-4xl sm:leading-[1.6]">
+        {blanks.map((b) => (
+          <>
+            {b.before}{' '}
+            <select name={b.name} aria-label={b.label} class="blank">
+              {b.options.map((o) => (
+                <option value={o.id}>{o.label}</option>
+              ))}
+            </select>{' '}
+          </>
+        ))}
+      </p>
+
+      <button
+        type="submit"
+        class="mt-9 inline-flex cursor-pointer items-center gap-3 rounded-full bg-brand py-4 pr-7 pl-5 text-lg font-medium text-brand-ink transition-transform duration-200 hover:scale-[1.03] active:scale-95"
+      >
+        <Droplet class="size-5 fill-current" aria-hidden="true" data-drop-from />
+        Drop it in
+      </button>
+      <p class="sr-only" role="status" data-picker-status></p>
+    </form>
+
+    <article
+      data-brief
+      class="brief rounded-[1.75rem] bg-surface p-7 sm:p-9"
+      aria-label="Your experiment brief"
+    >
+      <p class="text-sm text-muted">The experiment we’d run first</p>
+      <h2
+        class="mt-3 text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-[1.7rem]"
+        data-fill="question"
+      >
+        {brief.question}
+      </h2>
+      <dl class="mt-6 space-y-4">
+        {briefLines(brief).map((l) => (
+          <div class="border-t border-line pt-4">
+            <dt class="text-sm font-semibold text-accent">{l.label}</dt>
+            <dd class="mt-1 text-ink-2" data-fill={l.id}>
+              {l.text}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-6 text-sm text-muted">A starting point. We set the real numbers with you.</p>
+    </article>
+  </div>
+
+  <svg
+    data-falling-drop
+    viewBox="0 0 24 32"
+    class="pointer-events-none invisible fixed top-0 left-0 z-50 w-7 text-brand"
+    aria-hidden="true"
+  >
+    <path fill="currentColor" d="M12 0c5 8 11 14 11 21a11 11 0 0 1-22 0C1 14 7 8 12 0Z"></path>
+  </svg>
+</section>

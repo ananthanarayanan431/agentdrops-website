@@ -1,0 +1,88 @@
+---
+import type { Brief } from '@/lib/brief';
+
+interface Props {
+  brief: Brief;
+}
+const { job } = Astro.props.brief;
+const link = 'underline decoration-accent/30 underline-offset-4 hover:decoration-accent';
+---
+
+<section
+  id="experiment"
+  data-step
+  class="depth-1 py-28 sm:py-40"
+  aria-labelledby="experiment-title"
+>
+  <div class="wrap">
+    <p
+      class="max-w-5xl text-2xl leading-snug font-medium tracking-tight text-pretty sm:text-[2.6rem] sm:leading-[1.2]"
+      data-reveal
+    >
+      A demo shows you the surface. Below it, only
+      <a
+        class={link}
+        href="https://www.deloitte.com/us/en/about/press-room/state-of-ai-report-2026.html"
+        rel="noopener"
+        set:text="a quarter of companies"
+      />
+      have moved 40% or more of their AI experiments into production. Gartner expects
+      <a
+        class={link}
+        href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027"
+        rel="noopener"
+        set:text="over 40% of agentic AI projects"
+      />
+      to be canceled by the end of 2027.
+    </p>
+
+    <div class="mt-28 grid gap-12 sm:mt-40 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
+      <div class="self-start lg:sticky lg:top-32">
+        <h2 id="experiment-title" class="home-title">
+          So first, we try to break it.
+        </h2>
+        <p class="mt-6 max-w-md text-lg text-ink-2">
+          Demos use tidy examples. We use the ones that make your team sigh. If AI is going to
+          <strong class="font-semibold text-accent" data-fill="job" set:text={job.label} />, it has
+          to survive these.
+        </p>
+      </div>
+      <div>
+        <p class="text-lg text-muted" id="cases-label">
+          What does it do when…
+        </p>
+        <ul class="mt-2" aria-labelledby="cases-label">
+          {job.cases.map((c, i) => (
+            <li
+              data-fill={`case-${i}`}
+              data-reveal
+              class="border-b border-accent/15 py-7 text-2xl leading-snug font-medium tracking-tight sm:text-[2rem]"
+            >
+              {c}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <figure class="mt-24 max-w-4xl border-l-4 border-accent pl-6 sm:mt-32 sm:pl-10" data-reveal>
+      <figcaption class="font-semibold text-accent">
+        When the question comes after launch
+      </figcaption>
+      <p class="mt-3 text-xl leading-relaxed text-ink-2 sm:text-2xl" data-fill="incident">
+        {job.incident.text}
+      </p>
+      <p class="mt-4 text-sm text-muted">
+        <span data-fill="incident-when">{job.incident.when}</span>, reported by
+        <a
+          data-fill="incident-source"
+          href={job.incident.href}
+          rel="noopener"
+          class={link}
+          set:text={job.incident.source}
+        />
+        . Not one of our projects.
+      </p>
+    </figure>
+  </div>
+</section>

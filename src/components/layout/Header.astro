@@ -7,7 +7,7 @@ const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || path.startsWith(href);
 ---
 
-<header class="sticky top-0 z-40 border-b border-line/70 bg-bg/80 backdrop-blur-md supports-[backdrop-filter]:bg-bg/65">
+<header class="sticky top-0 z-40 border-b border-line bg-bg">
   <a
     href="#main"
     class="sr-only rounded bg-ink px-3 py-2 text-bg focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
@@ -35,7 +35,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
       href={CONTACT.href}
       class="hidden rounded-full bg-ink px-4 py-2 text-sm font-medium text-bg transition-colors hover:bg-brand hover:text-brand-ink md:inline-flex"
     >
-      Start a project
+      Talk to us
     </a>
 
     <details class="group relative md:hidden">

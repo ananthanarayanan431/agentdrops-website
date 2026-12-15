@@ -1,45 +1,61 @@
 ---
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import { method } from '@/data/company';
+
+/** The go or no-go step. */
+const DECISION = 2;
 ---
 
-<section class="py-20 sm:py-28" aria-labelledby="method-title">
-  <div class="wrap">
-    <SectionHeader
-      id="method-title"
-      eyebrow={method.eyebrow}
-      title={method.title}
-      lede={method.lede}
-    />
-    <ol class="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-      {method.steps.map((step, i) => (
-        <li
-          class:list={[
-            'flex flex-col p-7',
-            i === 2 ? 'theme-dark bg-brand text-ink' : 'bg-surface',
-          ]}
-        >
-          <div class="flex items-baseline justify-between">
-            <span class="font-mono text-sm text-accent">{step.n}</span>
-            {i === 2 && (
-              <span class="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[0.65rem] tracking-wider text-accent-ink uppercase">
-                Go / no-go
-              </span>
-            )}
-          </div>
-          <h3 class="mt-6 text-2xl font-semibold tracking-tight">{step.name}</h3>
-          <p class="mt-2 text-ink-2">{step.body}</p>
-          <p
-            class:list={[
-              'mt-auto border-t border-dashed border-line pt-4 font-mono text-xs',
-              i === 2 ? 'text-ink-2' : 'text-muted',
-            ]}
-          >
-            <span class="text-ink">→</span> {step.out}
-          </p>
-        </li>
-      ))}
-    </ol>
-    <p class="mt-8 text-2xl font-semibold tracking-tight">{method.closer}</p>
+<section class="border-y border-line bg-bg-2 py-24 sm:py-32" aria-labelledby="method-title">
+  <div class="wrap grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+    <div class="self-start lg:sticky lg:top-28">
+      <SectionHeader
+        id="method-title"
+        eyebrow={method.eyebrow}
+        title={method.title}
+        lede={method.lede}
+      />
+      <p class="mt-8 text-xl font-semibold tracking-tight text-accent">{method.closer}</p>
+    </div>
+
+    <div class="relative" data-method>
+      <span class="absolute top-2 bottom-2 left-5 w-px bg-line" aria-hidden="true"></span>
+      <span
+        data-method-progress
+        class="absolute top-2 bottom-2 left-5 w-px origin-top bg-accent"
+        aria-hidden="true"
+      ></span>
+      <ol class="space-y-5">
+        {method.steps.map((step, i) => (
+          <li data-method-step class="relative pl-16">
+            <span class="step-dot absolute top-5 left-0 flex size-10 items-center justify-center rounded-full border border-accent bg-accent font-mono text-xs text-accent-ink transition-colors duration-300">
+              {step.n}
+            </span>
+            <div
+              class:list={[
+                'rounded-2xl border p-6 sm:p-7',
+                i === DECISION
+                  ? 'theme-dark border-transparent bg-brand text-ink'
+                  : 'border-line bg-surface',
+              ]}
+            >
+              <div class="flex items-center justify-between gap-4">
+                <h3 class="text-2xl font-semibold tracking-tight">{step.name}</h3>
+                {i === DECISION && (
+                  <span class="rounded-full bg-accent px-3 py-1 font-mono text-xs text-accent-ink">
+                    Go / no-go
+                  </span>
+                )}
+              </div>
+              <p class="mt-2 text-ink-2">{step.body}</p>
+              <p class="mt-5 border-t border-line pt-4 text-sm">
+                <span class="text-ink-2">You get: </span>
+                {step.out}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   </div>
 </section>

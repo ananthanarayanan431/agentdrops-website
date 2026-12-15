@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const pages = [
-  { path: '/', h1: 'We experiment first. Then we drop it for you.' },
+  { path: '/', h1: 'Drop us a problem.' },
   { path: '/services/', h1: 'Agents, voice and software. Proven before they’re built.' },
   { path: '/lab/', h1: 'We find out if it works before you pay for it to be built.' },
   { path: '/company/', h1: 'Researchers who ship.' },
@@ -11,7 +11,8 @@ const pages = [
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`${colorScheme} mode`, () => {
-    test.use({ colorScheme });
+    // Scroll effects fade content in, which would hide it from the contrast checks.
+    test.use({ colorScheme, contextOptions: { reducedMotion: 'reduce' } });
 
     for (const { path, h1 } of pages) {
       test(`${path} renders without errors and has no accessibility violations`, async ({
@@ -67,3 +68,68 @@ test("contact page lists the founder's direct contact links", async ({ page }) =
     'https://www.linkedin.com/in/rananthanarayananofficial/',
   );
 });
+
+for (const reducedMotion of ['reduce', 'no-preference'] as const)
+  test(`dropping a problem rewrites the page (motion: ${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('/');
+    await page
+      .getByRole('combobox', { name: 'The job' })
+      .selectOption({ label: 'process invoices' });
+    await page
+      .getByRole('combobox', { name: 'Who it is for' })
+      .selectOption({ label: 'suppliers' });
+    await page
+      .getByLabel('What must not happen')
+      .selectOption({ label: 'overstepping its limits' });
+    await page.getByRole('button', { name: 'Drop it in' }).click();
+
+    const question = 'Can AI process invoices for suppliers without overstepping its limits?';
+    const brief = page.getByRole('article', { name: 'Your experiment brief' });
+    await expect(brief.getByRole('heading')).toHaveText(question);
+    await expect(brief).toBeVisible();
+    await expect(page.locator('#experiment')).toContainText('the same invoice arrives twice');
+    await expect(page.locator('[data-service][data-match]')).toContainText('AI automation');
+    const email = await page
+      .getByRole('link', { name: 'Email us this brief' })
+      .getAttribute('href');
+    expect(decodeURIComponent(email!)).toContain(question);
+  });
+
+test('dropping twice in a row still ends on the latest problem', async ({ page }) => {
+  await page.goto('/');
+  const drop = page.getByRole('button', { name: 'Drop it in' });
+  await drop.click();
+  await page
+    .getByRole('combobox', { name: 'The job' })
+    .selectOption({ label: 'sort incoming requests' });
+  await drop.click();
+  const brief = page.getByRole('article', { name: 'Your experiment brief' });
+  await expect(brief.getByRole('heading')).toContainText('sort incoming requests');
+  await expect(brief).toHaveCSS('opacity', '1');
+});
+
+test('the mistakes calculator follows its sliders', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('slider', { name: /out of 100/ }).fill('90');
+  await expect(page.locator('[data-tally-mistakes]')).toHaveText('200');
+  await expect(page.locator('[data-tally-hours]')).toHaveText('180');
+});
+
+test('the homepage reads without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/');
+  for (const heading of await page.getByRole('heading').all()) await expect(heading).toBeVisible();
+  await context.close();
+});
+
+for (const { path } of pages)
+  test(`${path} does not scroll sideways on a small phone`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto(path);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+  });
