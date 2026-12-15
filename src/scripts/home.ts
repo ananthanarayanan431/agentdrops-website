@@ -108,8 +108,11 @@ function startPicker(water: Water) {
         card.scrollIntoView({ behavior: isStill() ? 'auto' : 'smooth', block: 'center' });
     };
     running?.kill();
-    if (isStill()) land();
-    else running = dropIn(water, land);
+    if (isStill()) {
+      // Motion may have been turned off mid-drop, which leaves the brief hidden.
+      gsap.set('[data-brief], [data-falling-drop]', { clearProps: 'all' });
+      land();
+    } else running = dropIn(water, land);
   });
 }
 

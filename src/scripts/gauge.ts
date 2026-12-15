@@ -4,8 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const DROP_HEIGHT = 20;
-
 export function startGauge(gauge: HTMLElement) {
   const links = [...gauge.querySelectorAll('a')];
   const sections = links.map((a) => document.querySelector<HTMLElement>(a.hash)!);
@@ -16,12 +14,7 @@ export function startGauge(gauge: HTMLElement) {
       else a.removeAttribute('aria-current');
     });
     gauge.toggleAttribute('data-deep', sections[i].classList.contains('theme-dark'));
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    gsap.to('[data-gauge-drop]', {
-      y: (gauge.clientHeight - DROP_HEIGHT) * (i / (links.length - 1)),
-      duration: still ? 0 : 0.6,
-      ease: 'power3.out',
-    });
+    gauge.style.setProperty('--depth', String(i / (links.length - 1)));
   };
 
   reach(0);

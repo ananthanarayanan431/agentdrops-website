@@ -15,10 +15,12 @@ const depths = [
   'theme-dark bg-brand-2 text-ink',
   'theme-dark bg-night text-ink',
 ];
-/** Opens the homepage with a matching problem already filled in. */
-const tryHref = (slug: string) => {
+/** Opens the homepage with a matching problem filled in, or starts a conversation if none fits. */
+const nextStep = (slug: string) => {
   const job = jobs.find((j) => j.service === slug);
-  return job ? `/?job=${job.id}` : '/';
+  return job
+    ? { href: `/?job=${job.id}`, label: 'See how we’d test it' }
+    : { href: '/contact/', label: 'Talk it through with us' };
 };
 ---
 
@@ -75,10 +77,10 @@ const tryHref = (slug: string) => {
             <p class="text-lg text-ink-2 sm:text-xl">{s.summary}</p>
             {s.note && <p class="mt-5 text-ink-2">{s.note}</p>}
             <a
-              href={tryHref(s.slug)}
+              href={nextStep(s.slug).href}
               class="group mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-bg transition-transform duration-200 hover:scale-[1.03] active:scale-95"
             >
-              See how we’d test it
+              {nextStep(s.slug).label}
               <ArrowRight
                 class="size-4 transition-transform group-hover:translate-x-0.5"
                 aria-hidden="true"

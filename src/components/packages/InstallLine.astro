@@ -23,20 +23,25 @@ const command = `pip install ${Astro.props.name}`;
 </div>
 
 <script>
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]'))
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    let timer: number | undefined;
     button.addEventListener('click', async () => {
       const status = button.nextElementSibling!;
       try {
         await navigator.clipboard.writeText(button.dataset.copy!);
       } catch {
+        clearTimeout(timer);
+        button.removeAttribute('data-copied');
         status.textContent = 'Couldn’t copy. Select the command instead.';
         return;
       }
       button.setAttribute('data-copied', '');
       status.textContent = 'Copied';
-      setTimeout(() => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
         button.removeAttribute('data-copied');
         status.textContent = '';
       }, 2000);
     });
+  }
 </script>

@@ -233,6 +233,18 @@
       display: block;
     }
   }
+  /* Placed by CSS, so it is right even if the gauge was hidden when the section changed. */
+  .gauge-drop {
+    position: absolute;
+    top: calc((100% - 1.25rem) * var(--depth, 0));
+    right: 0;
+    width: 0.875rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .gauge-drop {
+      transition: top 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
   .gauge-link {
     display: block;
     height: 1.25rem;

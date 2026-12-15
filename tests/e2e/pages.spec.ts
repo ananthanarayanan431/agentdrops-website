@@ -237,3 +237,78 @@ test('the candidates can be seen doing another job, and the brief stays put', as
   const brief = page.getByRole('article', { name: 'Your experiment brief' });
   await expect(brief.getByRole('heading')).toContainText('answer our phone');
 });
+
+test('services without an example problem lead to a conversation instead', async ({ page }) => {
+  await page.goto('/services/');
+  for (const name of ['Custom software', 'Applied research'])
+    await expect(
+      page.getByRole('region', { name }).getByRole('link', { name: 'Talk it through with us' }),
+    ).toHaveAttribute('href', '/contact/');
+});
+
+test('a brief stays visible when motion is turned off while the drop is falling', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const drop = page.getByRole('button', { name: 'Drop it in' });
+  // Not by role, which skips hidden elements.
+  const brief = page.locator('[data-brief]');
+  await drop.click();
+  await expect(brief).toHaveCSS('visibility', 'hidden');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await drop.click();
+  await expect(brief).toBeVisible();
+  await expect(brief).toHaveCSS('opacity', '1');
+  await expect(page.locator('[data-falling-drop]')).toHaveCSS('visibility', 'hidden');
+});
+
+test('the depth gauge is right when a small window is widened', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.goto('/lab/');
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await expect(page.locator('[data-gauge] [aria-current]')).toHaveText('Outcomes');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const bottom = (s: string) => document.querySelector(s)!.getBoundingClientRect().bottom;
+        return Math.abs(bottom('[data-gauge]') - bottom('[data-gauge-drop]'));
+      }),
+    )
+    .toBeLessThan(4);
+});
+
+test.describe('copy feedback', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.clock.install();
+    await page.goto('/packages/');
+    await page.evaluate(() => {
+      navigator.clipboard.writeText = async () => {
+        if (document.body.dataset.copyFails) throw new Error('blocked');
+      };
+    });
+  });
+
+  test('a second copy gets its full time', async ({ page }) => {
+    const copy = page.getByRole('button', { name: 'Copy: pip install toolglot' });
+    await copy.click();
+    await expect(copy).toHaveAttribute('data-copied');
+    await page.clock.runFor(1500);
+    await copy.click();
+    await page.clock.runFor(1000);
+    await expect(copy).toHaveAttribute('data-copied');
+    await page.clock.runFor(1500);
+    await expect(copy).not.toHaveAttribute('data-copied');
+  });
+
+  test('a failed copy clears the tick and keeps its message', async ({ page }) => {
+    const copy = page.getByRole('button', { name: 'Copy: pip install toolglot' });
+    await copy.click();
+    await expect(copy).toHaveAttribute('data-copied');
+    await page.evaluate(() => (document.body.dataset.copyFails = 'yes'));
+    await copy.click();
+    await expect(copy).not.toHaveAttribute('data-copied');
+    await page.clock.runFor(2500);
+    await expect(page.getByText('Couldn’t copy.')).toBeAttached();
+  });
+});
