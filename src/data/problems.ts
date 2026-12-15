@@ -14,6 +14,8 @@ export interface Job {
   id: string;
   /** Completes "We want AI to ...". */
   label: string;
+  /** One word for it, on the buttons that switch between jobs. */
+  short: string;
   /** The service it usually leads to: a slug from `services`. */
   service: string;
   /** An example business goal, until we write the client's own. */
@@ -32,6 +34,7 @@ export const jobs: Job[] = [
   {
     id: 'phone',
     label: 'answer our phone',
+    short: 'Calls',
     service: 'voice-agents',
     goal: 'Help every caller, even at your busiest hour.',
     trial: [
@@ -57,6 +60,7 @@ export const jobs: Job[] = [
   {
     id: 'questions',
     label: 'answer questions',
+    short: 'Chat',
     service: 'automation',
     goal: 'Give one right answer, every time, within minutes.',
     trial: [
@@ -82,6 +86,7 @@ export const jobs: Job[] = [
   {
     id: 'invoices',
     label: 'process invoices',
+    short: 'Invoices',
     service: 'automation',
     goal: 'Pay the right amount on time, and only check the odd ones.',
     trial: [
@@ -107,6 +112,7 @@ export const jobs: Job[] = [
   {
     id: 'requests',
     label: 'sort incoming requests',
+    short: 'Inbox',
     service: 'agentic-products',
     goal: 'Get each one to the right person in minutes, urgent ones first.',
     trial: [
@@ -132,6 +138,7 @@ export const jobs: Job[] = [
   {
     id: 'records',
     label: 'keep our systems up to date',
+    short: 'Records',
     service: 'agentic-products',
     goal: 'Keep records people can trust, without adding admin work.',
     trial: [

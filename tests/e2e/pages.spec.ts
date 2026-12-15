@@ -227,3 +227,13 @@ test('the job and its three candidates follow the visitor’s choice', async ({ 
   await expect(section).toContainText('Reads any layout');
   await expect(section).not.toContainText('Press 1');
 });
+
+test('the candidates can be seen doing another job, and the brief stays put', async ({ page }) => {
+  await page.goto('/');
+  const section = page.locator('#evidence');
+  await section.getByText('Chat', { exact: true }).click();
+  await expect(section).toContainText('Give one right answer');
+  await expect(section.getByRole('radio', { name: 'Chat' })).toBeChecked();
+  const brief = page.getByRole('article', { name: 'Your experiment brief' });
+  await expect(brief.getByRole('heading')).toContainText('answer our phone');
+});

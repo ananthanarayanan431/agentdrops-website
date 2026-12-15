@@ -2,7 +2,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { site } from '@/config/site';
-import { jobs } from '@/data/problems';
+import { jobs, type Job } from '@/data/problems';
 import { briefEmail, briefLines, writeBrief, type Brief } from '@/lib/brief';
 import { startWater, type Water } from './water';
 
@@ -10,22 +10,34 @@ const one = <T extends Element = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector)!;
 const isStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const write = (text: Record<string, string>) => {
+  for (const [name, value] of Object.entries(text))
+    for (const el of document.querySelectorAll(`[data-fill="${name}"]`)) el.textContent = value;
+};
+
+/** Show the three candidates doing one job. */
+function showTrial(job: Job) {
+  write({
+    goal: job.goal,
+    ...Object.fromEntries(job.trial.map((t, i) => [`trial-${i}`, t])),
+  });
+  one<HTMLInputElement>(`[name="trial-job"][value="${job.id}"]`).checked = true;
+}
+
 /** Put a brief everywhere the page mentions the visitor's problem. */
 function fill(brief: Brief) {
   const { job } = brief;
   const text: Record<string, string> = {
     question: brief.question,
     job: job.label,
-    goal: job.goal,
     incident: job.incident.text,
     'incident-when': job.incident.when,
     'incident-source': job.incident.source,
   };
   for (const line of briefLines(brief)) text[line.id] = line.text;
   job.cases.forEach((c, i) => (text[`case-${i}`] = c));
-  job.trial.forEach((t, i) => (text[`trial-${i}`] = t));
-  for (const el of document.querySelectorAll<HTMLElement>('[data-fill]'))
-    el.textContent = text[el.dataset.fill!];
+  write(text);
+  showTrial(job);
 
   one<HTMLAnchorElement>('[data-fill="incident-source"]').href = job.incident.href;
   one<HTMLAnchorElement>('[data-brief-email]').href = briefEmail(brief, site.email);
@@ -101,7 +113,19 @@ function startPicker(water: Water) {
   });
 }
 
+/** Lets the visitor try other jobs here, without changing the brief they asked for. */
+function startTrial() {
+  const picker = one<HTMLFieldSetElement>('[data-trial-jobs]');
+  picker.hidden = false;
+  picker.addEventListener('change', (event) => {
+    const id = (event.target as HTMLInputElement).value;
+    showTrial(jobs.find((j) => j.id === id)!);
+    ScrollTrigger.refresh();
+  });
+}
+
 export function startHome() {
   gsap.registerPlugin(ScrollTrigger);
+  startTrial();
   startPicker(startWater(one<HTMLCanvasElement>('[data-water]')));
 }
